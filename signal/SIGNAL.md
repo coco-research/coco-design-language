@@ -39,7 +39,7 @@ Consult proves rule 2: it removes the status colours and still reads, because ev
 ### 4. Native
 - **Use for:** desktop and Apple-native apps, menu-bar panels, and companion utilities.
 - **File:** `native.css`, loaded after `layout.css` and `signal.css`.
-- **Surface:** grouped light canvas (`#F2F2F7`, dark `#000000`) with flat elevated cards (`#FFFFFF`, dark `#1C1C1E`), `1px` hairline dividers (`#D1D1D6`, dark `#38383A`), soft inset sidebar pills (`8px` controls, `16px` cards), and a `3px` semantic top bar on key-number cards.
+- **Surface:** floating rounded inset sidebar (`#E1E3ED`, dark `#141417`) over a cool grouped canvas (`#ECEEF5`, dark `#000000`), one unified rounded white metric sheet (`18px`) with internal `1px` hairlines, pill buttons, and grouped rounded table-view cards (`16px`).
 - **Flat rule:** zero glass, zero blur, zero decorative gradients. Native desktop/Apple surfaces follow system grouping geometry while keeping flat Signal tokens, AA contrast, and shape-plus-word marks.
 - **Type:** shared `Schibsted Grotesk` and `Geist Mono` on the web (`SF Pro` and `SF Mono` in native Swift apps).
 

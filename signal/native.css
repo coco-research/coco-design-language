@@ -1,19 +1,19 @@
 /* =============================================================================
    SIGNAL · 4. Native edition. Load after layout.css and signal.css.
-   Desktop and Apple-native feel on flat Signal tokens: grouped light canvas,
-   crisp white cards with 1px hairlines, concentric corners, and a soft sidebar.
-   Zero glass, zero blur, zero gradients; all Signal meanings and marks stay intact.
+   Desktop and Apple-native surfaces on flat Signal tokens: floating rounded
+   inset sidebar, one unified grouped white metric sheet with hairline dividers,
+   and rounded grouped table-view cards. Zero glass, zero blur, zero gradients.
    ============================================================================= */
 
 :root {
-  --paper: #f2f2f7;
-  --surface: #e5e5ea;
+  --paper: #eceef5;
+  --surface: #e2e4ee;
   --raised: #ffffff;
-  --line: #d1d1d6;
+  --line: #cfd2dd;
   --rule: #1c1c1e;
   --ink: #1c1c1e;
-  --ink-2: #3a3a3c;
-  --ink-3: #57575c;
+  --ink-2: #3a3a40;
+  --ink-3: #525259;
   --blue: #1234ff;
   --blue-text: #1234ff;
   --blue-ink: #ffffff;
@@ -27,31 +27,32 @@
   --red-fill: #c8281e;
   --gap-wash: #fff6e0;
   --stale-wash: #fff0ed;
-  --rail-bg: #eaeaef;
+  --rail-bg: #e1e3ed;
   --rail-ink: #1c1c1e;
-  --rail-ink-2: #3a3a3c;
-  --rail-ink-3: #57575c;
-  --rail-line: #d1d1d6;
-  --rail-hover: #dcdce2;
-  --r-ctl: 8px;
-  --r-tile: 16px;
-  --r-panel: 14px;
+  --rail-ink-2: #3a3a40;
+  --rail-ink-3: #525259;
+  --rail-line: #c9ccd8;
+  --rail-hover: #d5d8e6;
+  --r-ctl: 10px;
+  --r-tile: 18px;
+  --r-panel: 16px;
   --r-pill: 999px;
   --float-shadow: 0 10px 26px rgba(28, 28, 30, 0.14);
 }
 
 [data-theme="dark"] {
   --paper: #000000;
-  --surface: #1c1c1e;
-  --raised: #1c1c1e;
-  --line: #38383a;
+  --surface: #151518;
+  --raised: #1c1c1f;
+  --line: #34343a;
   --rule: #f2f2f7;
   --ink: #f5f5f7;
-  --ink-2: #c7c7cc;
-  --ink-3: #98989f;
+  --ink-2: #c7c7cf;
+  --ink-3: #9e9ea8;
   --blue: #2f4bff;
-  --blue-text: #8fa2ff;
-  --blue-soft: rgba(143, 162, 255, 0.14);
+  --blue-text: #94a7ff;
+  --blue-ink: #ffffff;
+  --blue-soft: rgba(148, 167, 255, 0.14);
   --green: #3fd98a;
   --green-fill: #067a58;
   --amber: #ffb44a;
@@ -60,76 +61,80 @@
   --red-fill: #c8321e;
   --gap-wash: rgba(255, 180, 74, 0.1);
   --stale-wash: rgba(255, 106, 85, 0.1);
-  --rail-bg: #121214;
+  --rail-bg: #141417;
   --rail-ink: #f5f5f7;
-  --rail-ink-2: #c7c7cc;
-  --rail-ink-3: #98989f;
-  --rail-line: #2c2c2e;
-  --rail-hover: #242426;
+  --rail-ink-2: #c7c7cf;
+  --rail-ink-3: #9e9ea8;
+  --rail-line: #2c2c32;
+  --rail-hover: #222227;
   --float-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
 
-/* sidebar: inset grouped pills */
-.rail { border-right: 1px solid var(--rail-line); padding: 20px 0 16px; }
-.brand::before { border-radius: 6px; }
-.nav { gap: 2px; }
+/* floating rounded macOS inset sidebar */
+.app { grid-template-columns: 246px minmax(0, 1fr); }
+.rail {
+  margin: 12px 0 12px 12px;
+  height: calc(100vh - 24px);
+  top: 12px;
+  border: 1px solid var(--rail-line);
+  border-radius: var(--r-panel);
+  padding: 18px 0 14px;
+}
+.brand::before { border-radius: 7px; }
+.nav { gap: 3px; }
 .nav-item { margin: 0 10px; padding: 0 12px; min-height: 36px; border-radius: var(--r-ctl); }
-.badge { background: var(--blue-soft); color: var(--blue-text); border-radius: var(--r-pill); }
-a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); color: var(--blue); }
+.badge { background: var(--raised); color: var(--blue-text); border: 1px solid var(--rail-line); border-radius: var(--r-pill); }
+a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); border-color: var(--blue-ink); color: var(--blue); }
 .rail .icon-btn, .topbar .icon-btn { border-color: var(--line); background: var(--raised); color: var(--rail-ink); }
 
-/* headers and rules: hairline grouped dividers */
-.page-head { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-.section-head { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-
-/* controls: system-style flat surfaces */
-.btn, .icon-btn { border-width: 1px; border-color: var(--line); background: var(--raised); color: var(--ink); border-radius: var(--r-ctl); }
+/* headers and rounded system controls */
+.page { padding: 26px 32px 24px; }
+.page-head { border-bottom: 0; padding-bottom: 6px; margin-bottom: 14px; }
+.section-head { border-bottom: 0; padding-bottom: 4px; margin-bottom: 8px; }
+.section-head h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
+.btn, .icon-btn { border-width: 1px; border-color: var(--line); background: var(--raised); color: var(--ink); border-radius: var(--r-pill); }
 .btn:hover, .icon-btn:hover { background: var(--surface); color: var(--ink); border-color: var(--ink-3); }
 .btn-accent, .who .btn, .room-top .btn { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
 .btn-accent:hover, .who .btn:hover, .room-top .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.status { border: 1px solid var(--line); border-radius: var(--r-pill); padding: 0 8px; background: var(--raised); color: var(--ink-2); }
+.status { border: 0; border-radius: var(--r-pill); padding: 1px 10px; background: var(--surface); color: var(--ink-2); }
 
-/* key numbers: flat grouped cards with meaning top stripe */
-.kns { border-top: 0; gap: 12px; margin-top: 16px; }
-.kn {
+/* unified grouped white metric sheet (Apple Health / Settings style) */
+.kns {
   background: var(--raised);
   border: 1px solid var(--line);
   border-radius: var(--r-tile);
-  padding: 16px;
-  min-height: 132px;
+  overflow: hidden;
+  gap: 0;
+  margin-top: 16px;
 }
-.kn + .kn { border-left: 1px solid var(--line); padding-left: 16px; }
-.kn-blue { border-top: 3px solid var(--blue); }
-.kn-green { border-top: 3px solid var(--green-fill); }
-.kn-amber { border-top: 3px solid var(--amber-fill); }
-.kn-red { border-top: 3px solid var(--red-fill); }
+.kn { padding: 18px 20px; min-height: 126px; background: transparent; border-radius: 0; }
+.kn + .kn { border-left: 1px solid var(--line); padding-left: 20px; }
 .kn-green .kn-num { color: var(--green); }
 .kn-amber .kn-num { color: var(--amber); }
 .kn-red .kn-num { color: var(--red); }
 
-/* epics and rows: grouped cards on canvas */
+/* grouped rounded table-view sections */
 .epic {
   background: var(--raised);
   border: 1px solid var(--line);
   border-radius: var(--r-panel);
-  padding: 18px 20px 14px;
-  margin-top: 14px;
+  padding: 18px 22px 14px;
+  margin-top: 12px;
 }
-.rows { background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; margin-top: 8px; }
-.row { padding: 12px 14px; }
-.pt-head { border-bottom: 0; padding: 10px 14px 4px; }
+.rows { background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; margin-top: 6px; }
+.row { padding: 12px 16px; }
+.pt-head { border-bottom: 0; padding: 8px 16px 4px; }
 .bar { outline: 0; border-radius: var(--r-pill); height: 8px; gap: 3px; background: var(--surface); }
 .seg { border-right: 0; border-radius: var(--r-pill); }
 .seg-done { background: var(--green-fill); }
 .sw { border-radius: var(--r-pill); height: 8px; }
 .people { background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; }
-.foot { border-top: 1px solid var(--line); }
+.foot { border-top: 0; color: var(--ink-3); }
 
 @media (max-width: 799px) {
+  .app { display: block; }
+  .rail { margin: 0; height: auto; top: 0; border-radius: 0; border: 0; }
   .topbar { border-bottom: 1px solid var(--rail-line); }
-  .kns { gap: 10px; }
-  .kn:nth-child(3) { border-left: 1px solid var(--line); padding-left: 16px; }
-  .kn:nth-child(n + 3) { border-top: 3px solid var(--line); }
-  .kn-amber:nth-child(n + 3) { border-top-color: var(--amber-fill); }
-  .kn-red:nth-child(n + 3) { border-top-color: var(--red-fill); }
+  .kn:nth-child(3) { border-left: 0; padding-left: 20px; }
+  .kn:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
