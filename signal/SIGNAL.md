@@ -39,7 +39,7 @@ Consult proves rule 2: it removes the status colours and still reads, because ev
 ### 10. Crisp
 - **Use for:** high-contrast accessibility environments, compliance reviews, and print-ready audits.
 - **File:** `crisp.css`, loaded after `layout.css` and `signal.css`.
-- **Surface:** pure white/black grounds (`#FFFFFF`, dark `#000000`), AAA-leaning ink contrast (`#000000`/`#3B3B3B` light, `#FFFFFF`/`#CCCCCC` dark), heavy `2px` structural frames with `0px` corners, stark ink rail divider, and wide `3px` keyboard focus rings.
+- **Surface:** pure white/black grounds (`#FFFFFF`, dark `#000000`), inverted full-black/full-white Swiss masthead banner, heavy `4px` rail divider, merged zero-gap `3px` wireframe metric grid, AAA-leaning ink contrast (`7.01:1` light min), and wide `3px` keyboard focus rings.
 - **Flat rule:** zero gradients, zero glass, AAA-grade contrast across both themes, shared `Schibsted Grotesk` and `Geist Mono`, and shape-plus-word marks.
 
 ## Tokens (core)

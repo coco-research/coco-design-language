@@ -1,38 +1,38 @@
 /* =============================================================================
    SIGNAL · 10. Crisp edition. Load after layout.css and signal.css.
    High-contrast accessibility, compliance reviews, and print-ready audits:
-   pure white/black grounds, AAA-leaning ink contrast, stark 2px structural
-   frames, 0px corners, and unmistakable focus rings. Flat tokens only.
+   inverted pure-black masthead banner, heavy 4px rail divider, merged 3px
+   Swiss wireframe metric grid, AAA-leaning ink contrast, and wide focus rings.
    ============================================================================= */
 
 :root {
   --paper: #ffffff;
-  --surface: #f2f2f2;
+  --surface: #f0f0f0;
   --raised: #ffffff;
-  --line: #595959;
+  --line: #4d4d4d;
   --rule: #000000;
   --ink: #000000;
-  --ink-2: #171717;
-  --ink-3: #3b3b3b;
+  --ink-2: #141414;
+  --ink-3: #333333;
   --blue: #0026e6;
   --blue-text: #0026e6;
   --blue-ink: #ffffff;
   --blue-soft: #e6ebff;
-  --green: #006633;
-  --green-fill: #006633;
-  --amber: #7a3e00;
+  --green: #006130;
+  --green-fill: #006130;
+  --amber: #753b00;
   --amber-fill: #c77b00;
   --amber-ink: #000000;
-  --red: #a80000;
-  --red-fill: #a80000;
+  --red: #a30000;
+  --red-fill: #a30000;
   --gap-wash: #fff6db;
   --stale-wash: #ffe8e6;
   --rail-bg: #ffffff;
   --rail-ink: #000000;
-  --rail-ink-2: #171717;
-  --rail-ink-3: #3b3b3b;
+  --rail-ink-2: #141414;
+  --rail-ink-3: #333333;
   --rail-line: #000000;
-  --rail-hover: #ececec;
+  --rail-hover: #ebebeb;
   --r-ctl: 0px;
   --r-tile: 0px;
   --r-panel: 0px;
@@ -43,85 +43,107 @@
 
 [data-theme="dark"] {
   --paper: #000000;
-  --surface: #121212;
+  --surface: #141414;
   --raised: #000000;
-  --line: #a6a6a6;
+  --line: #b3b3b3;
   --rule: #ffffff;
   --ink: #ffffff;
-  --ink-2: #e6e6e6;
-  --ink-3: #cccccc;
+  --ink-2: #ebebeb;
+  --ink-3: #d4d4d4;
   --blue: #3355ff;
-  --blue-text: #a3b8ff;
+  --blue-text: #adc0ff;
   --blue-ink: #ffffff;
   --blue-soft: #101b4d;
-  --green: #52f29c;
+  --green: #59f5a1;
   --green-fill: #007a3d;
-  --amber: #ffc866;
+  --amber: #ffce70;
   --amber-fill: #f5b301;
-  --red: #ff8575;
+  --red: #ff8c7d;
   --red-fill: #b81414;
-  --gap-wash: #241900;
-  --stale-wash: #290906;
+  --gap-wash: #261b00;
+  --stale-wash: #2b0a06;
   --rail-bg: #000000;
   --rail-ink: #ffffff;
-  --rail-ink-2: #e6e6e6;
-  --rail-ink-3: #cccccc;
+  --rail-ink-2: #ebebeb;
+  --rail-ink-3: #d4d4d4;
   --rail-line: #ffffff;
   --rail-hover: #1f1f1f;
   --float-shadow: 6px 6px 0 var(--rule);
 }
 
-/* stark high-contrast rail with heavy 2px divider */
-.rail { border-right: 2px solid var(--rail-line); }
+/* stark rail with 4px solid rule divider */
+.rail { border-right: 4px solid var(--rail-line); }
 a.nav-item[aria-current="page"] {
   background: var(--rule);
   color: var(--paper);
-  box-shadow: inset 4px 0 0 var(--blue);
+  box-shadow: inset 5px 0 0 var(--blue);
 }
-.badge { background: var(--paper); color: var(--ink); border: 1.5px solid var(--rule); }
+.badge { background: var(--paper); color: var(--ink); border: 2px solid var(--rule); }
 a.nav-item[aria-current="page"] .badge { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .rail .icon-btn, .topbar .icon-btn { border: 2px solid var(--rail-ink); color: var(--rail-ink); }
 .rail :is(.nav-item, .btn, .icon-btn):focus-visible { box-shadow: inset 0 0 0 3px var(--blue); }
 
-/* heavy 2px architectural framing everywhere */
-.page-head { border-bottom: 3px solid var(--rule); padding-bottom: 12px; }
-.section-head { border-bottom: 2px solid var(--rule); padding-bottom: 6px; }
+/* inverted Swiss high-contrast masthead header */
+.page-head {
+  background: var(--rule);
+  color: var(--paper);
+  padding: 20px 24px;
+  border-bottom: 0;
+  margin-bottom: 20px;
+}
+.page-head .eyebrow { color: #adc0ff; }
+[data-theme="dark"] .page-head .eyebrow { color: #0026e6; }
+.page-head .who-role { color: #d4d4d4; }
+[data-theme="dark"] .page-head .who-role { color: #262626; }
+.page-head .who-role::before { color: inherit; }
+.page-head .btn, .page-head .icon-btn {
+  background: var(--rule);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+}
+.page-head .btn:hover, .page-head .icon-btn:hover {
+  background: var(--paper);
+  color: var(--rule);
+}
+
+.section-head { border-bottom: 3px solid var(--rule); padding-bottom: 6px; }
 .btn, .icon-btn { border: 2px solid var(--rule); background: var(--paper); color: var(--ink); font-weight: 700; }
 .btn:hover, .icon-btn:hover { background: var(--rule); color: var(--paper); }
 .btn-accent, .room-top .btn { background: var(--blue); border-color: var(--rule); color: var(--blue-ink); }
 .status { border: 2px solid var(--rule); color: var(--ink); font-weight: 700; }
 
-/* key numbers: crisp 2px framed cells, maximum contrast */
-.kns { border-top: 0; gap: 10px; margin-top: 16px; }
-.kn {
+/* merged zero-gap 3px Swiss audit wireframe grid */
+.kns {
+  border: 3px solid var(--rule);
+  gap: 0;
+  margin-top: 16px;
   background: var(--raised);
-  border: 2px solid var(--rule);
-  padding: 14px 16px;
-  min-height: 132px;
 }
-.kn + .kn { border-left: 2px solid var(--rule); padding-left: 16px; }
+.kn { padding: 16px 18px; min-height: 132px; background: var(--raised); }
+.kn + .kn { border-left: 2px solid var(--rule); padding-left: 18px; }
 .kn-green .kn-num { color: var(--green); }
 .kn-amber .kn-num { color: var(--amber); }
 .kn-red .kn-num { color: var(--red); }
 
-/* epics and rows: high-contrast 2px containers */
+/* high-contrast 2px wireframe epics & rows */
 .epic {
   background: var(--raised);
   border: 2px solid var(--rule);
+  border-top: 4px solid var(--rule);
   padding: 16px 18px 12px;
   margin-top: 16px;
 }
 .rows { border: 2px solid var(--rule); margin-top: 8px; }
-.row { padding: 12px 14px; border-top: 1.5px solid var(--line); }
-.row-gap { box-shadow: inset 4px 0 0 var(--amber); }
-.row-stale { box-shadow: inset 4px 0 0 var(--red); }
+.row { padding: 12px 14px; border-top: 2px solid var(--line); }
+.row-gap { box-shadow: inset 5px 0 0 var(--amber); }
+.row-stale { box-shadow: inset 5px 0 0 var(--red); }
 .bar { height: 12px; outline: 2px solid var(--rule); }
 .seg-done { background: var(--rule); }
-.foot { border-top: 2px solid var(--rule); }
+.foot { border-top: 3px solid var(--rule); }
 
 @media (max-width: 799px) {
-  .topbar { border-bottom: 2px solid var(--rail-line); }
-  .kns { gap: 8px; }
-  .kn:nth-child(3) { border-left: 2px solid var(--rule); padding-left: 16px; }
+  .topbar { border-bottom: 3px solid var(--rail-line); }
+  .page-head { padding: 16px; }
+  .kn:nth-child(3) { border-left: 0; padding-left: 18px; }
   .kn:nth-child(n + 3) { border-top: 2px solid var(--rule); }
 }
