@@ -6,7 +6,7 @@ Signal: a calm interface where only what is wrong speaks.
 
 Signal is a CSS design system for application screens.
 `layout.css` is the structure. `signal.css` is the tokens, type, and components, and on its own it is the Lite edition.
-`color.css` and `consult.css` are optional layers for the Color and Consult editions.
+`color.css`, `consult.css`, and `crisp.css` are optional layers for the Color, Consult, and Crisp editions.
 
 ## The philosophy
 
@@ -16,7 +16,7 @@ Signal is a CSS design system for application screens.
 4. Dense, with room to read. Rows sit near 44px. Titles stay at 40px or under. Entrances last 240ms. Nothing bounces.
 5. Both themes are designed. Light is warm paper in Lite and white in Color and Consult. Dark is near-black with lifted ink. Blue keeps a separate fill and a separate text colour so the pairs stay AA.
 
-## Three editions
+## Editions
 
 | Edition | When to use |
 | --- | --- |
