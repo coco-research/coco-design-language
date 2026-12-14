@@ -1,11 +1,10 @@
 # Signal: the Coco design system
 
-Status: **Approved: all three editions (Lite, Color, Consult).**
+Status: **Approved core system with optional edition layers.**
 
 Born from a design bake-off: 13 designs over 5 rounds, and only the Signal family was kept.
-The editions are named **1. Lite · 2. Color · 3. Consult**; use these names everywhere.
-Files: `layout.css` (structure), `signal.css` (core: tokens, type, components; this alone is Lite), and
-`color.css` (the Color edition layer), and `consult.css` (the Consult layer, loaded after color.css).
+Files: `layout.css` (structure), `signal.css` (core: tokens, type, components; this alone is Lite),
+`color.css` (Color), `consult.css` (Consult, loaded after `color.css`), and `ops.css` (Ops).
 
 ## The philosophy in one line
 **A calm page where only what is wrong speaks.** Ink on paper by default. Colour is a signal, never decoration.
@@ -23,7 +22,7 @@ Files: `layout.css` (structure), `signal.css` (core: tokens, type, components; t
 5. **Both themes are designed.** Light is warm paper (Lite) or white (Color); dark is near-black with lifted ink.
    Blue has a fill token and a text token, so every pairing stays AA.
 
-## Three editions, one system
+## Core editions, one system
 | | **Lite** | **Color** | **Consult** |
 |---|---|---|---|
 | Use for | Daily work tools, dense lists, power users, home tools | Overviews, dashboards, leadership, anything people present | Work and client-grade material: polished business-consulting feel |
@@ -35,6 +34,12 @@ Files: `layout.css` (structure), `signal.css` (core: tokens, type, components; t
 | Primary buttons | Outlined ink, blue for the one main action | Filled blue | Filled electric blue; the rest outlined in a thin line |
 Everything else is identical across editions: type, spacing, rules, marks, dark theme and motion.
 Consult proves rule 2: it removes the status colours and still reads, because every state keeps its shape and word.
+
+### 7. Ops
+- **Use for:** live telemetry, incident rooms, build monitors, and high-density operations consoles.
+- **File:** `ops.css`, loaded after `layout.css` and `signal.css`.
+- **Surface:** cool instrument steel ground (`#ECEEF2`, dark `#090C10`), compact carbon rail (`#11151C`, dark `#06080C`), bordered four-cell metric matrix with `3px` semantic top bars, uppercase mono section headers, and tighter desktop row density (`38px`, expanding to `44px` on mobile).
+- **Flat rule:** zero gradients, zero glass, AA text contrast across both themes, shared `Schibsted Grotesk` and `Geist Mono`, and shape-plus-word marks.
 
 ## Tokens (core)
 - Type: Schibsted Grotesk (title 40/40 at 650 and -0.035em; section 17/22 at 700; body 14/21), Geist Mono 11-12 for labels.
@@ -68,11 +73,12 @@ Consult proves rule 2: it removes the status colours and still reads, because ev
 - **Color:** standalone reports, leadership views, dashboards and client-facing pages.
 - **Lite:** settings screens, developer tools and internal consoles.
 - **Consult:** anything for work or clients, such as decks turned into apps, client dashboards and work reporting views. No firm or client branding lives in the system itself.
+- **Ops:** live telemetry, incident rooms, build monitors and high-density operations consoles.
 
 ## How to use it in an app
 1. Fonts: npm apps `npm i @fontsource-variable/schibsted-grotesk @fontsource-variable/geist-mono`; plain HTML apps
    copy `fonts/` and load `fonts.css` first (it holds the two @font-face rules; licences are in `fonts/`).
-2. Import in this order: (`fonts.css` for plain HTML) → `layout.css` → `signal.css` → (`color.css` for Color and Consult) → (`consult.css` for Consult).
+2. Import in this order: (`fonts.css` for plain HTML) → `layout.css` → `signal.css` → optional edition layer (`color.css`, `color.css` + `consult.css`, or `ops.css`).
 3. Set `data-theme="light|dark"` on `<html>`; follow `prefers-color-scheme` on first load, and let a toggle persist the choice.
 4. Build markup from the parts the CSS styles (`.rail`, `.page-head`, `.kns`/`.kn`, `.rows`/`.row`, `.pt`, `.mark-*`, `.epic`,
    `.bar`, `.toast`): a state is a `.mark` (shape + word), a plan-versus-truth comparison is a `.pt` row, a key number is a
