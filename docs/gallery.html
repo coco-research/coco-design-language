@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal — 10 Editions Gallery</title>
+<link rel="stylesheet" href="../signal/fonts.css">
+<link rel="stylesheet" href="../signal/layout.css">
+<link rel="stylesheet" href="../signal/signal.css">
+<style>
+  .gal-wrap { max-width: 1680px; margin: 0 auto; padding: 28px 32px 48px; }
+  .gal-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+    border-bottom: 2px solid var(--rule); padding-bottom: 14px; margin-bottom: 18px;
+  }
+  .gal-head h1 { font-size: 36px; line-height: 38px; font-weight: 650; letter-spacing: -0.035em; }
+  .gal-sub { margin-top: 8px; max-width: 72ch; font-size: 15px; line-height: 22px; color: var(--ink-2); }
+  .gal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .gal-group { display: inline-flex; align-items: center; gap: 6px; }
+  .gal-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); margin-right: 2px; }
+  .gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .gal-grid[data-cols="1"] { grid-template-columns: 1fr; }
+  .gal-grid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ed-card {
+    display: flex; flex-direction: column; border: 1.5px solid var(--rule); background: var(--raised);
+  }
+  .ed-meta {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px;
+    padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--surface);
+  }
+  .ed-title { font-size: 16px; line-height: 20px; font-weight: 700; letter-spacing: -0.015em; }
+  .ed-purpose { margin-top: 3px; font-size: 13px; line-height: 18px; color: var(--ink-2); }
+  .ed-right { display: flex; align-items: center; gap: 10px; }
+  .ed-chain { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+  .ed-frame-box {
+    position: relative; width: 100%; overflow: hidden; background: var(--paper);
+    aspect-ratio: 16 / 10;
+  }
+  .ed-frame-box.is-phone { aspect-ratio: 390 / 640; max-width: 390px; margin: 12px auto; border: 1px solid var(--line); }
+  .ed-frame {
+    position: absolute; top: 0; left: 0; border: 0; transform-origin: top left;
+    background: var(--paper);
+  }
+  .gal-foot {
+    margin-top: 28px; padding-top: 12px; border-top: 1.5px solid var(--rule);
+    font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  }
+  @media (max-width: 1100px) {
+    .gal-grid, .gal-grid[data-cols="3"] { grid-template-columns: 1fr; }
+    .gal-wrap { padding: 20px 16px 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="gal-wrap">
+  <header class="gal-head">
+    <div>
+      <p class="eyebrow">Signal Design System &middot; Side-by-Side Comparison</p>
+      <h1>10 Editions Gallery</h1>
+      <p class="gal-sub">One system, ten surface layers on the exact same reference screen. Type, spacing, rules, shape-plus-word marks, AA contrast, and reduced motion stay shared across every edition.</p>
+    </div>
+    <div class="gal-group" role="group" aria-label="Theme">
+      <span class="gal-label">Theme</span>
+      <button type="button" class="btn" id="btn-light" aria-pressed="true">Light</button>
+      <button type="button" class="btn" id="btn-dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <div class="gal-bar">
+    <div class="gal-group" role="group" aria-label="Viewport">
+      <span class="gal-label">Viewport</span>
+      <button type="button" class="btn" id="btn-desktop" aria-pressed="true">Desktop 1440</button>
+      <button type="button" class="btn" id="btn-phone" aria-pressed="false">Phone 390</button>
+    </div>
+    <div class="gal-group" role="group" aria-label="Columns">
+      <span class="gal-label">Grid</span>
+      <button type="button" class="btn" id="btn-col-2" aria-pressed="true">2-up</button>
+      <button type="button" class="btn" id="btn-col-3" aria-pressed="false">3-up</button>
+      <button type="button" class="btn" id="btn-col-1" aria-pressed="false">1-up</button>
+    </div>
+    <span class="meta" id="gal-status">10 editions &middot; local self-hosted fonts only</span>
+  </div>
+
+  <main class="gal-grid" id="gal-grid" data-cols="2" aria-label="Signal edition previews"></main>
+
+  <footer class="gal-foot">
+    <span>Signal Design Language &middot; Apache-2.0 &middot; Fonts: Schibsted Grotesk + Geist Mono (OFL, self-hosted)</span>
+    <span>Zero external network requests &middot; Flat Signal tokens only</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var EDITIONS = [
+    { num: 1, id: "lite", name: "Lite", chain: "signal.css", purpose: "Daily work tools, dense lists, and power users." },
+    { num: 2, id: "color", name: "Color", chain: "signal.css + color.css", purpose: "Overviews, dashboards, and anything people present." },
+    { num: 3, id: "consult", name: "Consult", chain: "color.css + consult.css", purpose: "Work and client-grade material: navy rail and one blue ramp." },
+    { num: 4, id: "native", name: "Native", chain: "signal.css + native.css", purpose: "Desktop and Apple-native apps, menu-bar panels, and companion utilities." },
+    { num: 5, id: "stage", name: "Stage", chain: "signal.css + stage.css", purpose: "Launch pages, README demos, product showcases, and dark-first public surfaces." },
+    { num: 6, id: "editorial", name: "Editorial", chain: "signal.css + editorial.css", purpose: "Long-form specs, research reports, weekly notes, and reading-first workspaces." },
+    { num: 7, id: "ops", name: "Ops", chain: "signal.css + ops.css", purpose: "Live telemetry, incident rooms, build monitors, and high-density operations consoles." },
+    { num: 8, id: "switchboard", name: "Switchboard", chain: "signal.css + switchboard.css", purpose: "Routing tables, key stores, integrations, and structured control-board tools." },
+    { num: 9, id: "warm", name: "Warm", chain: "signal.css + warm.css", purpose: "Personal workspaces, onboarding flows, and human-first team surfaces." },
+    { num: 10, id: "crisp", name: "Crisp", chain: "signal.css + crisp.css", purpose: "High-contrast accessibility environments, compliance reviews, and print-ready audits." }
+  ];
+
+  var params = new URLSearchParams(window.location.search);
+  var state = {
+    theme: (params.get("theme") || "light").toLowerCase() === "dark" ? "dark" : "light",
+    viewport: (params.get("vp") || "desktop").toLowerCase() === "phone" ? "phone" : "desktop",
+    cols: params.get("cols") || "2"
+  };
+
+  var grid = document.getElementById("gal-grid");
+  var cards = [];
+
+  function frameUrl(id) {
+    return "reference.html?edition=" + encodeURIComponent(id) + "&theme=" + encodeURIComponent(state.theme);
+  }
+
+  function scaleFrames() {
+    var nativeW = state.viewport === "phone" ? 390 : 1440;
+    var nativeH = state.viewport === "phone" ? 640 : 900;
+    for (var i = 0; i < cards.length; i++) {
+      var box = cards[i].box;
+      var iframe = cards[i].iframe;
+      box.classList.toggle("is-phone", state.viewport === "phone");
+      var w = box.clientWidth || 640;
+      var scale = w / nativeW;
+      iframe.style.width = nativeW + "px";
+      iframe.style.height = nativeH + "px";
+      iframe.style.transform = "scale(" + scale + ")";
+    }
+  }
+
+  function syncUi() {
+    if (state.theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    grid.setAttribute("data-cols", state.cols);
+    document.getElementById("btn-light").setAttribute("aria-pressed", String(state.theme === "light"));
+    document.getElementById("btn-dark").setAttribute("aria-pressed", String(state.theme === "dark"));
+    document.getElementById("btn-desktop").setAttribute("aria-pressed", String(state.viewport === "desktop"));
+    document.getElementById("btn-phone").setAttribute("aria-pressed", String(state.viewport === "phone"));
+    document.getElementById("btn-col-1").setAttribute("aria-pressed", String(state.cols === "1"));
+    document.getElementById("btn-col-2").setAttribute("aria-pressed", String(state.cols === "2"));
+    document.getElementById("btn-col-3").setAttribute("aria-pressed", String(state.cols === "3"));
+    for (var i = 0; i < cards.length; i++) {
+      var url = frameUrl(cards[i].ed.id);
+      if (cards[i].iframe.getAttribute("src") !== url) {
+        cards[i].iframe.setAttribute("src", url);
+      }
+      cards[i].openLink.setAttribute("href", url);
+    }
+    requestAnimationFrame(scaleFrames);
+  }
+
+  for (var i = 0; i < EDITIONS.length; i++) {
+    var ed = EDITIONS[i];
+    var card = document.createElement("article");
+    card.className = "ed-card";
+    card.setAttribute("data-edition", ed.id);
+
+    var meta = document.createElement("div");
+    meta.className = "ed-meta";
+
+    var left = document.createElement("div");
+    var title = document.createElement("h2");
+    title.className = "ed-title";
+    title.textContent = ed.num + ". " + ed.name;
+    var purpose = document.createElement("p");
+    purpose.className = "ed-purpose";
+    purpose.textContent = ed.purpose;
+    left.appendChild(title);
+    left.appendChild(purpose);
+
+    var right = document.createElement("div");
+    right.className = "ed-right";
+    var chain = document.createElement("span");
+    chain.className = "ed-chain";
+    chain.textContent = ed.chain;
+    var openLink = document.createElement("a");
+    openLink.className = "btn btn-sm";
+    openLink.textContent = "Open";
+    openLink.setAttribute("href", frameUrl(ed.id));
+    openLink.setAttribute("target", "_blank");
+    openLink.setAttribute("rel", "noopener");
+    right.appendChild(chain);
+    right.appendChild(openLink);
+
+    meta.appendChild(left);
+    meta.appendChild(right);
+
+    var box = document.createElement("div");
+    box.className = "ed-frame-box";
+    var iframe = document.createElement("iframe");
+    iframe.className = "ed-frame";
+    iframe.setAttribute("title", ed.num + ". " + ed.name + " edition preview");
+    iframe.setAttribute("src", frameUrl(ed.id));
+    box.appendChild(iframe);
+
+    card.appendChild(meta);
+    card.appendChild(box);
+    grid.appendChild(card);
+    cards.push({ ed: ed, box: box, iframe: iframe, openLink: openLink });
+  }
+
+  document.getElementById("btn-light").addEventListener("click", function () { state.theme = "light"; syncUi(); });
+  document.getElementById("btn-dark").addEventListener("click", function () { state.theme = "dark"; syncUi(); });
+  document.getElementById("btn-desktop").addEventListener("click", function () { state.viewport = "desktop"; syncUi(); });
+  document.getElementById("btn-phone").addEventListener("click", function () { state.viewport = "phone"; syncUi(); });
+  document.getElementById("btn-col-1").addEventListener("click", function () { state.cols = "1"; syncUi(); });
+  document.getElementById("btn-col-2").addEventListener("click", function () { state.cols = "2"; syncUi(); });
+  document.getElementById("btn-col-3").addEventListener("click", function () { state.cols = "3"; syncUi(); });
+  window.addEventListener("resize", scaleFrames);
+  syncUi();
+})();
+</script>
+</body>
+</html>
