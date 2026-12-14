@@ -33,6 +33,8 @@
   --rail-ink-3: #333333;
   --rail-line: #000000;
   --rail-hover: #ebebeb;
+  --masthead-accent: #adc0ff;
+  --masthead-ink-2: #d4d4d4;
   --r-ctl: 0px;
   --r-tile: 0px;
   --r-panel: 0px;
@@ -68,6 +70,8 @@
   --rail-ink-3: #d4d4d4;
   --rail-line: #ffffff;
   --rail-hover: #1f1f1f;
+  --masthead-accent: #0026e6;
+  --masthead-ink-2: #262626;
   --float-shadow: 6px 6px 0 var(--rule);
 }
 
@@ -91,11 +95,19 @@ a.nav-item[aria-current="page"] .badge { background: var(--paper); color: var(--
   border-bottom: 0;
   margin-bottom: 20px;
 }
-.page-head .eyebrow { color: #adc0ff; }
-[data-theme="dark"] .page-head .eyebrow { color: #0026e6; }
-.page-head .who-role { color: #d4d4d4; }
-[data-theme="dark"] .page-head .who-role { color: #262626; }
+.page-head .eyebrow { color: var(--masthead-accent); }
+.page-head .who-role { color: var(--masthead-ink-2); }
 .page-head .who-role::before { color: inherit; }
+.page-head .status {
+  background: var(--rule);
+  color: var(--paper);
+  border-color: var(--paper);
+}
+.page-head .badge {
+  background: var(--paper);
+  color: var(--rule);
+  border-color: var(--paper);
+}
 .page-head .btn, .page-head .icon-btn {
   background: var(--rule);
   color: var(--paper);
@@ -144,6 +156,6 @@ a.nav-item[aria-current="page"] .badge { background: var(--paper); color: var(--
 @media (max-width: 799px) {
   .topbar { border-bottom: 3px solid var(--rail-line); }
   .page-head { padding: 16px; }
-  .kn:nth-child(3) { border-left: 0; padding-left: 18px; }
+  .kn:nth-child(2n + 1) { border-left: 0; }
   .kn:nth-child(n + 3) { border-top: 2px solid var(--rule); }
 }
