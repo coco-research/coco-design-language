@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal — Reference Screen</title>
+<link rel="stylesheet" href="../signal/fonts.css">
+<link rel="stylesheet" href="../signal/layout.css">
+<link rel="stylesheet" href="../signal/signal.css">
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var edition = (params.get("edition") || "lite").toLowerCase();
+  var theme = (params.get("theme") || "light").toLowerCase();
+  if (theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+  var layers = {
+    lite: [],
+    color: ["../signal/color.css"],
+    consult: ["../signal/color.css", "../signal/consult.css"],
+    native: ["../signal/native.css"],
+    stage: ["../signal/stage.css"],
+    editorial: ["../signal/editorial.css"],
+    ops: ["../signal/ops.css"],
+    switchboard: ["../signal/switchboard.css"],
+    warm: ["../signal/warm.css"],
+    crisp: ["../signal/crisp.css"]
+  };
+  var list = layers[edition] || [];
+  for (var i = 0; i < list.length; i++) {
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = list[i];
+    document.head.appendChild(link);
+  }
+  document.documentElement.setAttribute("data-edition", edition);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="app">
+  <header class="topbar" hidden>
+    <button type="button" class="icon-btn" aria-label="Menu">&#9776;</button>
+    <span class="brand">Acme Workspace</span>
+  </header>
+
+  <aside class="rail" aria-label="Primary navigation">
+    <div class="rail-head">
+      <div>
+        <div class="brand">Acme Workspace</div>
+        <div class="rail-mode">Fixture data</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <a class="nav-item" href="#today"><span>Today</span></a>
+      <a class="nav-item" href="#inbox"><span>Inbox</span><span class="badge">2</span></a>
+      <a class="nav-item" href="#leadership" aria-current="page"><span>Leadership</span></a>
+    </nav>
+
+    <div class="nav nav-off" aria-label="Planned views">
+      <span class="nav-item">Your desk</span>
+      <span class="nav-item">Your update</span>
+      <span class="nav-item">People</span>
+      <span class="nav-item">Projects</span>
+      <span class="nav-item">Activity</span>
+      <span class="nav-item">Monday note</span>
+      <span class="nav-item">Connect</span>
+      <span class="nav-item">Settings</span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <main class="page" id="main-content">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Read only &middot; Wednesday, September 30</p>
+          <h1 tabindex="-1">Leadership</h1>
+        </div>
+        <div class="page-tools">
+          <div class="who">
+            <span class="who-name">Iris Halden</span>
+            <span class="who-role">Principal PM</span>
+            <button type="button" class="btn">Switch</button>
+          </div>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" aria-pressed="false">&#9790;</button>
+        </div>
+      </header>
+
+      <div class="room-top">
+        <p class="lede">3 of 4 epics are in progress, but only 2 of 7 planned stories are moving. 2 pull requests need a link, and the oldest open PR has waited 12 days.</p>
+        <button type="button" class="btn btn-accent">Copy summary</button>
+      </div>
+
+      <section class="kns" aria-label="Key numbers">
+        <div class="kn kn-blue">
+          <div class="kn-num">3</div>
+          <div class="kn-label">Epics in progress</div>
+          <div class="kn-denom">of 4 epics</div>
+          <div class="mark-line"><span class="mark mark-flight">&#9680; In progress</span></div>
+        </div>
+        <div class="kn kn-green">
+          <div class="kn-num">2</div>
+          <div class="kn-label">Stories moving</div>
+          <div class="kn-denom">of 7 planned</div>
+          <div class="mark-line"><span class="mark mark-linked">&#9679; Moving</span></div>
+        </div>
+        <div class="kn kn-amber">
+          <div class="kn-num tone-gap">2</div>
+          <div class="kn-label">PRs needing a link</div>
+          <div class="kn-denom">of 5 pull requests</div>
+          <div class="mark-line"><span class="mark mark-needs">&#9671; Needs a link</span></div>
+        </div>
+        <div class="kn kn-red">
+          <div class="kn-num tone-stale">12<span class="kn-unit">days</span></div>
+          <div class="kn-label">Oldest open PR</div>
+          <div class="kn-denom">audit-trail #17 &middot; 2 of 2 open PRs stale</div>
+          <div class="mark-line"><span class="mark mark-stale">&#9650; Stale</span></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="epics-heading">
+        <div class="section-head">
+          <h2 id="epics-heading">Epics</h2>
+          <span class="meta">4</span>
+        </div>
+
+        <article class="epic">
+          <div class="epic-head">
+            <span class="key mark-flight">AUD-200</span>
+            <h3>Audit trail export</h3>
+            <span class="status">In progress</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>2</b><span>Planned</span></div>
+            <div class="stat"><b>1</b><span>In flight &middot; 1 of 2</span></div>
+            <div class="stat"><b>0</b><span>Done</span></div>
+          </div>
+          <div class="bar" role="img" aria-label="0 done, 1 in flight, 1 planned">
+            <div class="seg seg-flight"></div>
+            <div class="seg seg-plan"></div>
+          </div>
+          <ul class="legend">
+            <li><span class="sw seg-done"></span>Done</li>
+            <li><span class="sw seg-flight"></span>In flight</li>
+            <li><span class="sw seg-plan"></span>Planned, no PR yet</li>
+          </ul>
+          <div class="signals">
+            <span class="mark mark-nobody">&#9675; Nobody on it <span class="sub">1 of 2 planned</span></span>
+            <span class="mark mark-needs">&#9671; Needs a link <span class="sub">1 PR</span></span>
+          </div>
+          <div class="epic-cols">
+            <div>
+              <h4 class="meta">People committed &middot; 1 of 3</h4>
+              <ul class="mini">
+                <li>
+                  <div class="mini-main"><span class="t">Theo Marsh</span></div>
+                  <div class="mini-side">1 story &middot; 2 PRs</div>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="meta">Attention</h4>
+              <ul class="mini">
+                <li>
+                  <div class="mini-main">
+                    <span class="mark mark-stale">&#9650; Stale</span>
+                    <span class="key mark-flight">audit-trail #17</span>
+                    <span class="t">CSV export service with date range filters</span>
+                  </div>
+                  <div class="mini-side">open 12 days</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="epic">
+          <div class="epic-head">
+            <span class="key mark-flight">PAY-100</span>
+            <h3>Payments core hardening</h3>
+            <span class="status">In progress</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>2</b><span>Planned</span></div>
+            <div class="stat"><b>1</b><span>In flight &middot; 1 of 2</span></div>
+            <div class="stat"><b>1</b><span>Done</span></div>
+          </div>
+          <div class="bar" role="img" aria-label="1 done, 1 in flight, 1 planned">
+            <div class="seg seg-done"></div>
+            <div class="seg seg-flight"></div>
+            <div class="seg seg-plan"></div>
+          </div>
+          <div class="signals">
+            <span class="mark mark-nobody">&#9675; Nobody on it <span class="sub">1 of 2 planned</span></span>
+            <span class="mark mark-needs">&#9671; Needs a link <span class="sub">1 PR</span></span>
+          </div>
+          <div class="epic-cols">
+            <div>
+              <h4 class="meta">People committed &middot; 2 of 3</h4>
+              <ul class="mini">
+                <li>
+                  <div class="mini-main"><span class="t">Nora Patel</span></div>
+                  <div class="mini-side">1 story &middot; 2 PRs</div>
+                </li>
+                <li>
+                  <div class="mini-main"><span class="t">June Castillo</span></div>
+                  <div class="mini-side">1 story &middot; 1 PR</div>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="meta">Attention</h4>
+              <ul class="mini">
+                <li>
+                  <div class="mini-main">
+                    <span class="mark mark-stale">&#9650; Stale</span>
+                    <span class="key mark-flight">payments-core #42</span>
+                    <span class="t">Nightly settlement reconciliation job</span>
+                  </div>
+                  <div class="mini-side">open 8 days</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="pt-heading">
+        <div class="section-head">
+          <h2 id="pt-heading">Plan against truth</h2>
+          <span class="meta">3 rows</span>
+        </div>
+        <div class="pt pt-head">
+          <div>Plan</div>
+          <div></div>
+          <div>Truth</div>
+        </div>
+        <ul class="rows">
+          <li class="row">
+            <div class="pt">
+              <div class="cell">
+                <span class="cell-label">Plan</span>
+                <div class="l1"><span class="key">PAY-104</span><span class="t">Idempotency keys for ledger writes</span></div>
+                <div class="l2"><span class="mark mark-linked">&#9679; Linked</span></div>
+              </div>
+              <div class="conn conn-ok" aria-hidden="true"></div>
+              <div class="cell">
+                <span class="cell-label">Truth</span>
+                <div class="l1"><span class="key">payments-core #48</span><span class="t">Merged 2 hours ago</span></div>
+                <div class="l2">June Castillo</div>
+              </div>
+            </div>
+          </li>
+          <li class="row row-gap">
+            <div class="pt">
+              <div class="cell">
+                <span class="cell-label">Plan</span>
+                <div class="l1 none">No linked story</div>
+                <div class="l2"><span class="mark mark-needs">&#9671; Needs a link</span></div>
+              </div>
+              <div class="conn conn-gap" aria-hidden="true"></div>
+              <div class="cell">
+                <span class="cell-label">Truth</span>
+                <div class="l1"><span class="key">audit-trail #19</span><span class="t">Rotate export signing key on schedule</span></div>
+                <div class="l2">Theo Marsh &middot; opened 2 days ago</div>
+              </div>
+            </div>
+          </li>
+          <li class="row row-stale">
+            <div class="pt">
+              <div class="cell">
+                <span class="cell-label">Plan</span>
+                <div class="l1"><span class="key">AUD-201</span><span class="t">CSV export service with date range filters</span></div>
+                <div class="l2"><span class="mark mark-stale">&#9650; Stale</span></div>
+              </div>
+              <div class="conn conn-gap" aria-hidden="true"></div>
+              <div class="cell">
+                <span class="cell-label">Truth</span>
+                <div class="l1"><span class="key">audit-trail #17</span><span class="t">Waiting 12 days without review</span></div>
+                <div class="l2">Theo Marsh</div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer class="foot">
+      <span>Signal design system</span>
+      <span>&middot;</span>
+      <span>Fixture data</span>
+    </footer>
+  </div>
+</div>
+<script>
+document.getElementById("theme-toggle").addEventListener("click", function () {
+  var root = document.documentElement;
+  var dark = root.getAttribute("data-theme") !== "dark";
+  if (dark) {
+    root.setAttribute("data-theme", "dark");
+  } else {
+    root.removeAttribute("data-theme");
+  }
+  this.setAttribute("aria-pressed", String(dark));
+});
+</script>
+</body>
+</html>

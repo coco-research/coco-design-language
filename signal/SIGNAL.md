@@ -1,11 +1,11 @@
 # Signal: the Coco design system
 
-Status: **Approved: all three editions (Lite, Color, Consult).**
+Status: **Approved core system with optional edition layers.**
 
 Born from a design bake-off: 13 designs over 5 rounds, and only the Signal family was kept.
-The editions are named **1. Lite · 2. Color · 3. Consult**; use these names everywhere.
-Files: `layout.css` (structure), `signal.css` (core: tokens, type, components; this alone is Lite), and
-`color.css` (the Color edition layer), and `consult.css` (the Consult layer, loaded after color.css).
+Files: `layout.css` (structure), `signal.css` (core: tokens, type, components; this alone is Lite),
+`color.css` (Color), `consult.css` (Consult, loaded after `color.css`), `native.css` (Native),
+and `stage.css` (Stage).
 
 ## The philosophy in one line
 **A calm page where only what is wrong speaks.** Ink on paper by default. Colour is a signal, never decoration.
@@ -36,6 +36,30 @@ Files: `layout.css` (structure), `signal.css` (core: tokens, type, components; t
 Everything else is identical across editions: type, spacing, rules, marks, dark theme and motion.
 Consult proves rule 2: it removes the status colours and still reads, because every state keeps its shape and word.
 
+### 4. Native
+- **Use for:** desktop and Apple-native apps, menu-bar panels, and companion utilities.
+- **File:** `native.css`, loaded after `layout.css` and `signal.css`.
+- **Surface:** grouped light canvas (`#F2F2F7`, dark `#000000`) with flat elevated cards (`#FFFFFF`, dark `#1C1C1E`), `1px` hairline dividers (`#D1D1D6`, dark `#38383A`), soft inset sidebar pills (`8px` controls, `16px` cards), and a `3px` semantic top bar on key-number cards.
+- **Flat rule:** zero glass, zero blur, zero decorative gradients. Native desktop/Apple surfaces follow system grouping geometry while keeping flat Signal tokens, AA contrast, and shape-plus-word marks.
+- **Type:** shared `Schibsted Grotesk` and `Geist Mono` on the web (`SF Pro` and `SF Mono` in native Swift apps).
+
+### 5. Stage
+- **Use for:** launch pages, README demos, product showcases, and dark-first public surfaces.
+- **File:** `stage.css`, loaded after `layout.css` and `signal.css`.
+- **Surface:** obsidian ink rail (`#07090F`, dark `#03050A`) with a `3px` electric-blue active indicator, gallery paper (`#FAFAF8`, dark `#05070C`), bold `3px` header rules, framed `2px` metric cards with an inverted lead tile, and one unmistakable primary blue action.
+- **Flat rule:** zero blue gradients, zero glass, zero glows. Stage carries high presentation contrast through solid flat surfaces, crisp rules, and framing alone.
+- **Type:** shared `Schibsted Grotesk` and `Geist Mono` in product surfaces and README demos (company marketing sites may pair with `Archivo` and `Martian Mono`).
+
+## Family and faces
+Every product shares the Signal family — the five principles, anti-drift rules, state marks, one main action per view in blue, and honest copy. A product face adjusts only its ground, navigation geometry, corner radius, and product mark hue (kept distinct from the four meaning hues), never adding colour to states, data, or controls.
+
+## Anti-drift verification
+Run `node scripts/check-editions.mjs` to check every edition against the Signal rules:
+- zero decorative gradients (`linear-gradient`, `radial-gradient`, `conic-gradient`) and zero glass/blur (`backdrop-filter`, `filter: blur`);
+- every `.mark` renders both shape and word (`● ◐ ○ ◇ ▲`);
+- WCAG AA text contrast (`>= 4.5:1`) across light and dark themes;
+- shared `Schibsted Grotesk` + `Geist Mono` typography, zero external network requests, zero horizontal overflow at `1440px` and `390px`, visible keyboard focus rings, and `prefers-reduced-motion` compliance.
+
 ## Tokens (core)
 - Type: Schibsted Grotesk (title 40/40 at 650 and -0.035em; section 17/22 at 700; body 14/21), Geist Mono 11-12 for labels.
 - Blue: fill #1234FF / text #1234FF (dark: fill #2F4BFF, text #8FA2FF).
@@ -65,14 +89,16 @@ Consult proves rule 2: it removes the status colours and still reads, because ev
    ("3 of 4 epics are in progress, but only 2 of 7 planned stories are moving..."), not a description of the page.
 
 ## Which edition
-- **Color:** standalone reports, leadership views, dashboards and client-facing pages.
 - **Lite:** settings screens, developer tools and internal consoles.
+- **Color:** standalone reports, leadership views, dashboards and client-facing pages.
 - **Consult:** anything for work or clients, such as decks turned into apps, client dashboards and work reporting views. No firm or client branding lives in the system itself.
+- **Native:** desktop and Apple-native apps, menu-bar panels and companion utilities.
+- **Stage:** launch pages, README demos, product showcases and dark-first public surfaces.
 
 ## How to use it in an app
 1. Fonts: npm apps `npm i @fontsource-variable/schibsted-grotesk @fontsource-variable/geist-mono`; plain HTML apps
    copy `fonts/` and load `fonts.css` first (it holds the two @font-face rules; licences are in `fonts/`).
-2. Import in this order: (`fonts.css` for plain HTML) → `layout.css` → `signal.css` → (`color.css` for Color and Consult) → (`consult.css` for Consult).
+2. Import in this order: (`fonts.css` for plain HTML) → `layout.css` → `signal.css` → optional edition layer (`color.css`, `color.css` + `consult.css`, `native.css`, or `stage.css`).
 3. Set `data-theme="light|dark"` on `<html>`; follow `prefers-color-scheme` on first load, and let a toggle persist the choice.
 4. Build markup from the parts the CSS styles (`.rail`, `.page-head`, `.kns`/`.kn`, `.rows`/`.row`, `.pt`, `.mark-*`, `.epic`,
    `.bar`, `.toast`): a state is a `.mark` (shape + word), a plan-versus-truth comparison is a `.pt` row, a key number is a
