@@ -1,23 +1,23 @@
 /* =============================================================================
    SIGNAL · 8. Switchboard edition. Load after layout.css and signal.css.
    Routing tables, key stores, integrations, and structured control-board tools:
-   cool patch-panel ground, graphite rail, modular 6px white panels with crisp
-   structural headers, and pure Signal state tokens. Flat surfaces only.
+   full-width horizontal top control bar (no left sidebar), 2x2 modular patch-panel
+   metric blocks with left meaning rails, and crisp 6px panels on cool slate.
    ============================================================================= */
 
 :root {
-  --paper: #eef0f3;
-  --surface: #e3e7ed;
+  --paper: #e8ecf2;
+  --surface: #dde3ec;
   --raised: #ffffff;
-  --line: #c8d0da;
-  --rule: #151b22;
-  --ink: #151b22;
-  --ink-2: #34404d;
-  --ink-3: #515e6d;
+  --line: #c4cdd9;
+  --rule: #141b24;
+  --ink: #141b24;
+  --ink-2: #323f4f;
+  --ink-3: #4f5d6e;
   --blue: #1234ff;
   --blue-text: #1234ff;
   --blue-ink: #ffffff;
-  --blue-soft: rgba(18, 52, 255, 0.09);
+  --blue-soft: rgba(18, 52, 255, 0.1);
   --green: #0a7341;
   --green-fill: #047857;
   --amber: #934e00;
@@ -27,28 +27,28 @@
   --red-fill: #c8281e;
   --gap-wash: #fff5de;
   --stale-wash: #ffefec;
-  --rail-bg: #171e26;
-  --rail-ink: #eef2f6;
-  --rail-ink-2: #bac4d0;
-  --rail-ink-3: #8b99a9;
-  --rail-line: #27313d;
-  --rail-hover: #212a35;
+  --rail-bg: #141b24;
+  --rail-ink: #eef2f7;
+  --rail-ink-2: #bcc7d4;
+  --rail-ink-3: #8e9cad;
+  --rail-line: #283342;
+  --rail-hover: #212c39;
   --r-ctl: 6px;
   --r-tile: 6px;
   --r-panel: 6px;
   --r-pill: 4px;
-  --float-shadow: 0 10px 24px rgba(21, 27, 34, 0.16);
+  --float-shadow: 0 10px 24px rgba(20, 27, 36, 0.16);
 }
 
 [data-theme="dark"] {
-  --paper: #0e1114;
-  --surface: #151a20;
-  --raised: #181e26;
-  --line: #2d3642;
+  --paper: #0d1117;
+  --surface: #151b23;
+  --raised: #19202a;
+  --line: #2d3746;
   --rule: #e6ecf2;
   --ink: #e8eef5;
-  --ink-2: #b8c4d1;
-  --ink-3: #8c9aa9;
+  --ink-2: #b8c4d4;
+  --ink-3: #8d9cad;
   --blue: #2f4bff;
   --blue-text: #94a7ff;
   --blue-ink: #ffffff;
@@ -61,25 +61,45 @@
   --red-fill: #c8321e;
   --gap-wash: rgba(255, 184, 77, 0.1);
   --stale-wash: rgba(255, 110, 90, 0.1);
-  --rail-bg: #090c0f;
+  --rail-bg: #080b10;
   --rail-ink: #e8eef5;
-  --rail-ink-2: #b8c4d1;
-  --rail-ink-3: #8c9aa9;
-  --rail-line: #1c232c;
-  --rail-hover: #141a21;
+  --rail-ink-2: #b8c4d4;
+  --rail-ink-3: #8d9cad;
+  --rail-line: #1d2530;
+  --rail-hover: #141b24;
   --float-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
 }
 
-/* cool graphite rail with rounded technical pills */
-.rail { border-right: 1px solid var(--rail-line); }
+/* full-width horizontal top switchboard bar on desktop */
+@media (min-width: 800px) {
+  .app { display: flex; flex-direction: column; min-height: 100vh; }
+  .rail {
+    position: sticky; top: 0; z-index: 20; height: auto; width: 100%;
+    flex-direction: row; align-items: center; gap: 18px;
+    padding: 10px 28px; border-right: 0; border-bottom: 2px solid var(--blue);
+    overflow: hidden;
+  }
+  .rail-head { padding: 0; flex: none; }
+  .rail-mode { display: none; }
+  .nav { flex-direction: row; align-items: center; gap: 4px; flex: none; }
+  .nav-item { min-height: 32px; padding: 0 11px; border-radius: var(--r-ctl); white-space: nowrap; }
+  .nav-off {
+    margin-top: 0; margin-left: auto; padding-top: 0; border-top: 0;
+    flex-direction: row; align-items: center; gap: 2px;
+  }
+  .nav-off .nav-item { min-height: 28px; padding: 0 8px; font-size: 12px; }
+  .nav-off .nav-item:nth-child(n + 6) { display: none; }
+  .main { min-height: auto; flex: 1; }
+  .page { max-width: 1360px; margin: 0 auto; padding: 22px 32px 24px; }
+  .foot { max-width: 1360px; width: 100%; margin: 0 auto; padding: 12px 32px 20px; }
+}
+
 .brand::before { border-radius: 5px; }
-.nav { gap: 2px; }
-.nav-item { margin: 0 10px; padding: 0 10px; border-radius: var(--r-ctl); }
 .badge { background: var(--rail-line); color: var(--rail-ink); border-radius: var(--r-pill); }
 a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); color: var(--blue); }
 
-/* structured patch-panel headers and controls */
-.page-head { border-bottom: 1.5px solid var(--line); padding-bottom: 12px; }
+/* crisp patch-panel controls & headers */
+.page-head { border-bottom: 1.5px solid var(--line); padding-bottom: 10px; margin-bottom: 16px; }
 .section-head { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .btn, .icon-btn { border-width: 1px; border-color: var(--line); background: var(--raised); border-radius: var(--r-ctl); }
 .btn:hover, .icon-btn:hover { background: var(--surface); color: var(--ink); border-color: var(--ink-3); }
@@ -87,39 +107,50 @@ a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); color: var
 .btn-accent:hover, .who .btn:hover, .room-top .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .status { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-pill); color: var(--ink-2); }
 
-/* key numbers: recessed modular control-board tiles */
-.kns { border-top: 0; gap: 12px; margin-top: 16px; }
+/* 2x2 horizontal patch-panel metric modules with thick left meaning rail */
+.kns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 0;
+  gap: 12px;
+  margin-top: 16px;
+}
 .kn {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 16px;
+  row-gap: 2px;
+  align-items: center;
   background: var(--raised);
   border: 1px solid var(--line);
-  border-top: 2px solid var(--rule);
+  border-left: 5px solid var(--rule);
   border-radius: var(--r-tile);
-  padding: 14px 16px;
-  min-height: 132px;
+  padding: 14px 18px;
+  min-height: 92px;
 }
-.kn + .kn { border-left: 1px solid var(--line); padding-left: 16px; }
-.kn-blue { border-top-color: var(--blue); }
+.kn + .kn { border-left-width: 5px; padding-left: 18px; }
+.kn-num { grid-column: 1; grid-row: 1 / 4; font-size: 38px; line-height: 40px; }
+.kn-label { grid-column: 2; grid-row: 1; margin-top: 0; }
+.kn-denom { grid-column: 2; grid-row: 2; }
+.kn .mark-line { grid-column: 2; grid-row: 3; margin-top: 4px; }
+.kn-blue { border-left-color: var(--blue); }
+.kn-green { border-left-color: var(--green-fill); }
 .kn-green .kn-num { color: var(--green); }
-.kn-amber { border-top-color: var(--amber-fill); }
+.kn-amber { border-left-color: var(--amber-fill); }
 .kn-amber .kn-num { color: var(--amber); }
-.kn-red { border-top-color: var(--red-fill); }
+.kn-red { border-left-color: var(--red-fill); }
 .kn-red .kn-num { color: var(--red); }
 
-/* epics and rows: crisp framed patch-panel modules */
+/* modular framed epics & rows */
 .epic {
   background: var(--raised);
   border: 1px solid var(--line);
+  border-left: 4px solid var(--rule);
   border-radius: var(--r-panel);
-  padding: 16px 18px 12px;
-  margin-top: 14px;
+  padding: 14px 18px 10px;
+  margin-top: 12px;
 }
-.rows {
-  background: var(--raised);
-  border: 1px solid var(--line);
-  border-radius: var(--r-panel);
-  overflow: hidden;
-  margin-top: 8px;
-}
+.rows { background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; margin-top: 8px; }
 .row { padding: 11px 14px; }
 .pt-head { border-bottom: 0; padding: 10px 14px 4px; }
 .bar { height: 8px; outline: 1px solid var(--line); border-radius: var(--r-pill); }
@@ -128,9 +159,9 @@ a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); color: var
 .foot { border-top: 1px solid var(--line); }
 
 @media (max-width: 799px) {
-  .kns { gap: 10px; }
-  .kn:nth-child(3) { border-left: 1px solid var(--line); padding-left: 16px; }
-  .kn:nth-child(n + 3) { border-top: 2px solid var(--rule); }
-  .kn-amber:nth-child(n + 3) { border-top-color: var(--amber-fill); }
-  .kn-red:nth-child(n + 3) { border-top-color: var(--red-fill); }
+  .kns { grid-template-columns: 1fr; gap: 10px; }
+  .kn { grid-template-columns: 88px minmax(0, 1fr); min-height: 82px; padding: 12px 14px; }
+  .kn:nth-child(3) { border-left: 5px solid var(--amber-fill); padding-left: 14px; }
+  .kn:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .kn-num { font-size: 32px; line-height: 34px; }
 }

@@ -39,7 +39,7 @@ Consult proves rule 2: it removes the status colours and still reads, because ev
 ### 8. Switchboard
 - **Use for:** routing tables, key stores, integrations, and structured control-board tools.
 - **File:** `switchboard.css`, loaded after `layout.css` and `signal.css`.
-- **Surface:** cool patch-panel ground (`#EEF0F3`, dark `#0E1114`), graphite rail (`#171E26`, dark `#090C0F`), modular `6px` framed panels (`#FFFFFF`, dark `#181E26`) with `2px` top rules on key-number blocks, and outlined mono badges.
+- **Surface:** full-width dark horizontal top control bar (no left sidebar on desktop) over cool slate (`#E8ECF2`, dark `#0D1117`), a `2x2` grid of horizontal patch-panel metric modules with `5px` left semantic rails, and left-accented `6px` panels.
 - **Flat rule:** zero gradients, zero glass, AA text contrast across both themes, shared `Schibsted Grotesk` and `Geist Mono`, and shape-plus-word marks.
 
 ## Tokens (core)
