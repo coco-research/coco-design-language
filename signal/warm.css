@@ -84,8 +84,8 @@ a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); color: var
 .section-head { border-bottom: 0; padding-bottom: 4px; margin-bottom: 8px; }
 .btn, .icon-btn { border: 0; background: var(--surface); color: var(--ink); border-radius: var(--r-pill); padding: 0 15px; }
 .btn:hover, .icon-btn:hover { background: var(--line); color: var(--ink); }
-.btn-accent, .who .btn, .room-top .btn { background: var(--blue); color: var(--blue-ink); }
-.btn-accent:hover, .who .btn:hover, .room-top .btn:hover { background: var(--ink); color: var(--paper); }
+.btn-accent, .room-top .btn { background: var(--blue); color: var(--blue-ink); }
+.btn-accent:hover, .room-top .btn:hover { background: var(--ink); color: var(--paper); }
 .status { border: 0; border-radius: var(--r-pill); padding: 2px 10px; background: var(--paper); color: var(--ink-2); }
 
 /* borderless 22px soft pastel-clay semantic tiles (high-contrast tinted fills) */
