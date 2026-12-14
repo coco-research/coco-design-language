@@ -28,6 +28,15 @@ Signal is a CSS design system for application screens.
 
 The same screen in each edition: the read-only leadership view of a demo app, with fixture data and fictional people. Each image follows your light or dark setting.
 
+To compare all ten editions side by side locally from the repo (with zero external network requests beyond the self-hosted OFL fonts in `signal/fonts/`), open `docs/gallery.html` in a browser or serve the repository root locally (`python3 -m http.server`).
+
+### Side-by-side gallery
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/editions/gallery-dark.png">
+  <img src="docs/editions/gallery-light.png" width="100%" alt="Signal 10 editions side-by-side comparison gallery rendering the same reference screen across Lite, Color, Consult, Native, Stage, Editorial, Ops, Switchboard, Warm, and Crisp.">
+</picture>
+
 ### Lite
 
 <picture>
