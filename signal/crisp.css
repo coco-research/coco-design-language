@@ -1,0 +1,127 @@
+/* =============================================================================
+   SIGNAL · 10. Crisp edition. Load after layout.css and signal.css.
+   High-contrast accessibility, compliance reviews, and print-ready audits:
+   pure white/black grounds, AAA-leaning ink contrast, stark 2px structural
+   frames, 0px corners, and unmistakable focus rings. Flat tokens only.
+   ============================================================================= */
+
+:root {
+  --paper: #ffffff;
+  --surface: #f2f2f2;
+  --raised: #ffffff;
+  --line: #595959;
+  --rule: #000000;
+  --ink: #000000;
+  --ink-2: #171717;
+  --ink-3: #3b3b3b;
+  --blue: #0026e6;
+  --blue-text: #0026e6;
+  --blue-ink: #ffffff;
+  --blue-soft: #e6ebff;
+  --green: #006633;
+  --green-fill: #006633;
+  --amber: #7a3e00;
+  --amber-fill: #c77b00;
+  --amber-ink: #000000;
+  --red: #a80000;
+  --red-fill: #a80000;
+  --gap-wash: #fff6db;
+  --stale-wash: #ffe8e6;
+  --rail-bg: #ffffff;
+  --rail-ink: #000000;
+  --rail-ink-2: #171717;
+  --rail-ink-3: #3b3b3b;
+  --rail-line: #000000;
+  --rail-hover: #ececec;
+  --r-ctl: 0px;
+  --r-tile: 0px;
+  --r-panel: 0px;
+  --r-pill: 0px;
+  --focus: 0 0 0 2px var(--bg), 0 0 0 5px var(--blue);
+  --float-shadow: 6px 6px 0 var(--rule);
+}
+
+[data-theme="dark"] {
+  --paper: #000000;
+  --surface: #121212;
+  --raised: #000000;
+  --line: #a6a6a6;
+  --rule: #ffffff;
+  --ink: #ffffff;
+  --ink-2: #e6e6e6;
+  --ink-3: #cccccc;
+  --blue: #3355ff;
+  --blue-text: #a3b8ff;
+  --blue-ink: #ffffff;
+  --blue-soft: #101b4d;
+  --green: #52f29c;
+  --green-fill: #007a3d;
+  --amber: #ffc866;
+  --amber-fill: #f5b301;
+  --red: #ff8575;
+  --red-fill: #b81414;
+  --gap-wash: #241900;
+  --stale-wash: #290906;
+  --rail-bg: #000000;
+  --rail-ink: #ffffff;
+  --rail-ink-2: #e6e6e6;
+  --rail-ink-3: #cccccc;
+  --rail-line: #ffffff;
+  --rail-hover: #1f1f1f;
+  --float-shadow: 6px 6px 0 var(--rule);
+}
+
+/* stark high-contrast rail with heavy 2px divider */
+.rail { border-right: 2px solid var(--rail-line); }
+a.nav-item[aria-current="page"] {
+  background: var(--rule);
+  color: var(--paper);
+  box-shadow: inset 4px 0 0 var(--blue);
+}
+.badge { background: var(--paper); color: var(--ink); border: 1.5px solid var(--rule); }
+a.nav-item[aria-current="page"] .badge { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.rail .icon-btn, .topbar .icon-btn { border: 2px solid var(--rail-ink); color: var(--rail-ink); }
+.rail :is(.nav-item, .btn, .icon-btn):focus-visible { box-shadow: inset 0 0 0 3px var(--blue); }
+
+/* heavy 2px architectural framing everywhere */
+.page-head { border-bottom: 3px solid var(--rule); padding-bottom: 12px; }
+.section-head { border-bottom: 2px solid var(--rule); padding-bottom: 6px; }
+.btn, .icon-btn { border: 2px solid var(--rule); background: var(--paper); color: var(--ink); font-weight: 700; }
+.btn:hover, .icon-btn:hover { background: var(--rule); color: var(--paper); }
+.btn-accent, .room-top .btn { background: var(--blue); border-color: var(--rule); color: var(--blue-ink); }
+.status { border: 2px solid var(--rule); color: var(--ink); font-weight: 700; }
+
+/* key numbers: crisp 2px framed cells, maximum contrast */
+.kns { border-top: 0; gap: 10px; margin-top: 16px; }
+.kn {
+  background: var(--raised);
+  border: 2px solid var(--rule);
+  padding: 14px 16px;
+  min-height: 132px;
+}
+.kn + .kn { border-left: 2px solid var(--rule); padding-left: 16px; }
+.kn-green .kn-num { color: var(--green); }
+.kn-amber .kn-num { color: var(--amber); }
+.kn-red .kn-num { color: var(--red); }
+
+/* epics and rows: high-contrast 2px containers */
+.epic {
+  background: var(--raised);
+  border: 2px solid var(--rule);
+  padding: 16px 18px 12px;
+  margin-top: 16px;
+}
+.rows { border: 2px solid var(--rule); margin-top: 8px; }
+.row { padding: 12px 14px; border-top: 1.5px solid var(--line); }
+.row-gap { box-shadow: inset 4px 0 0 var(--amber); }
+.row-stale { box-shadow: inset 4px 0 0 var(--red); }
+.bar { height: 12px; outline: 2px solid var(--rule); }
+.seg-done { background: var(--rule); }
+.foot { border-top: 2px solid var(--rule); }
+
+@media (max-width: 799px) {
+  .topbar { border-bottom: 2px solid var(--rail-line); }
+  .kns { gap: 8px; }
+  .kn:nth-child(3) { border-left: 2px solid var(--rule); padding-left: 16px; }
+  .kn:nth-child(n + 3) { border-top: 2px solid var(--rule); }
+}

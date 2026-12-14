@@ -23,6 +23,7 @@ Signal is a CSS design system for application screens.
 | Lite | Daily work tools, dense lists, and power users |
 | Color | Overviews, dashboards, and anything people present |
 | Consult | Polished business material: white paper, a navy rail, and one blue ramp |
+| Crisp | High-contrast accessibility environments, compliance reviews, and print-ready audits |
 
 ## See the editions
 
@@ -47,6 +48,13 @@ The same screen in each edition: the read-only leadership view of a demo app, wi
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/editions/consult-dark.png">
   <img src="docs/editions/consult-light.png" width="100%" alt="Consult edition: a navy rail and four key-number tiles ranked navy to cyan; states show only as shape and word, such as a diamond for needs a link and a triangle for stale.">
+</picture>
+
+### Crisp
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/editions/crisp-dark.png">
+  <img src="docs/editions/crisp-light.png" width="100%" alt="Crisp edition: pure white and black grounds, heavy 2px structural borders, sharp 0px corners, AAA-leaning ink contrast, and wide focus rings.">
 </picture>
 
 ## Quick start
