@@ -1,0 +1,142 @@
+/* =============================================================================
+   SIGNAL · 7. Ops edition. Load after layout.css and signal.css.
+   Live telemetry, incident rooms, build monitors, and high-density operations:
+   cool slate instrument ground, deep carbon rail, bordered metric matrix with
+   top status bars, and tighter desktop row density. Flat Signal tokens only.
+   ============================================================================= */
+
+:root {
+  --paper: #eceef2;
+  --surface: #e1e5ec;
+  --raised: #f8f9fb;
+  --line: #c4cbd7;
+  --rule: #0f141c;
+  --ink: #0f141c;
+  --ink-2: #2d3646;
+  --ink-3: #4f596b;
+  --blue: #1234ff;
+  --blue-text: #1234ff;
+  --blue-ink: #ffffff;
+  --blue-soft: rgba(18, 52, 255, 0.1);
+  --green: #097340;
+  --green-fill: #047857;
+  --amber: #914d00;
+  --amber-fill: #f5b301;
+  --amber-ink: #1f1600;
+  --red: #be2214;
+  --red-fill: #c8281e;
+  --gap-wash: #fdf2d6;
+  --stale-wash: #fdebeb;
+  --rail-bg: #11151c;
+  --rail-ink: #edf0f5;
+  --rail-ink-2: #b4bece;
+  --rail-ink-3: #8895ab;
+  --rail-line: #232b38;
+  --rail-hover: #1b222e;
+  --r-ctl: 2px;
+  --r-tile: 0px;
+  --r-panel: 2px;
+  --r-pill: 2px;
+  --float-shadow: 4px 4px 0 var(--rule);
+}
+
+[data-theme="dark"] {
+  --paper: #090c10;
+  --surface: #11161e;
+  --raised: #151b24;
+  --line: #273142;
+  --rule: #e6ebf2;
+  --ink: #e8edf5;
+  --ink-2: #b8c3d4;
+  --ink-3: #8c99ae;
+  --blue: #2f4bff;
+  --blue-text: #94a7ff;
+  --blue-ink: #ffffff;
+  --blue-soft: rgba(148, 167, 255, 0.14);
+  --green: #3fe08f;
+  --green-fill: #067a58;
+  --amber: #ffb84d;
+  --amber-fill: #f5b301;
+  --red: #ff6e5a;
+  --red-fill: #c8321e;
+  --gap-wash: rgba(255, 184, 77, 0.1);
+  --stale-wash: rgba(255, 110, 90, 0.1);
+  --rail-bg: #06080c;
+  --rail-ink: #e8edf5;
+  --rail-ink-2: #b8c3d4;
+  --rail-ink-3: #8c99ae;
+  --rail-line: #1a212e;
+  --rail-hover: #111722;
+  --float-shadow: 4px 4px 0 var(--blue);
+}
+
+/* compact instrument rail */
+.app { grid-template-columns: 216px minmax(0, 1fr); }
+.rail { padding: 16px 0 12px; gap: 18px; border-right: 1px solid var(--rail-line); }
+.nav-item { min-height: 34px; font-size: 13.5px; }
+a.nav-item[aria-current="page"] {
+  background: var(--rail-hover);
+  color: var(--rail-ink);
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+.badge { background: var(--rail-line); color: var(--rail-ink); }
+a.nav-item[aria-current="page"] .badge { background: var(--blue); color: var(--blue-ink); }
+
+/* dense page layout */
+.page { padding: 20px 26px 20px; }
+.page-head { padding-bottom: 10px; margin-bottom: 14px; border-bottom: 2px solid var(--rule); }
+.page-head h1 { font-size: 32px; line-height: 34px; }
+.lede { font-size: 14.5px; line-height: 21px; }
+.section { margin-top: 20px; }
+.section-head { border-bottom: 1.5px solid var(--rule); padding-bottom: 5px; }
+.section-head h2 { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* instrument controls */
+.btn, .icon-btn { border-width: 1px; border-color: var(--ink-3); background: var(--raised); border-radius: var(--r-ctl); }
+.btn-accent, .room-top .btn { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+.status { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+
+/* key numbers: bordered 4-cell instrument matrix with sharp top status bars */
+.kns {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+.kn {
+  padding: 12px 14px;
+  border-top: 3px solid var(--line);
+}
+.kn + .kn { border-left: 1px solid var(--line); padding-left: 14px; }
+.kn-blue { border-top-color: var(--blue); }
+.kn-green { border-top-color: var(--green-fill); }
+.kn-amber { border-top-color: var(--amber-fill); }
+.kn-red { border-top-color: var(--red-fill); }
+.kn-num { font-size: 36px; line-height: 38px; }
+.kn-green .kn-num { color: var(--green); }
+.kn-amber .kn-num { color: var(--amber); }
+.kn-red .kn-num { color: var(--red); }
+
+/* epics & rows: tight telemetry blocks */
+.epic {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  padding: 12px 16px 8px;
+  margin-top: 12px;
+}
+.row { min-height: 38px; padding: 8px 10px; }
+.mini li, .mini-empty { min-height: 34px; }
+.rows { background: var(--raised); border: 1px solid var(--line); border-bottom: 1.5px solid var(--rule); }
+.bar { height: 8px; outline: 1px solid var(--line); }
+.foot { padding: 10px 26px 16px; }
+
+@media (max-width: 799px) {
+  .app { display: block; }
+  .page { padding: 16px; }
+  .foot { padding: 10px 16px 16px; }
+  .kn:nth-child(3) { border-left: 0; padding-left: 14px; }
+  .kn:nth-child(n + 3) { border-top: 3px solid var(--line); }
+  .kn-amber:nth-child(n + 3) { border-top-color: var(--amber-fill); }
+  .kn-red:nth-child(n + 3) { border-top-color: var(--red-fill); }
+  .row { min-height: 44px; }
+}

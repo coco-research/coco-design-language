@@ -36,6 +36,12 @@ Files: `layout.css` (structure), `signal.css` (core: tokens, type, components; t
 Everything else is identical across editions: type, spacing, rules, marks, dark theme and motion.
 Consult proves rule 2: it removes the status colours and still reads, because every state keeps its shape and word.
 
+### 7. Ops
+- **Use for:** live telemetry, incident rooms, build monitors, and high-density operations consoles.
+- **File:** `ops.css`, loaded after `layout.css` and `signal.css`.
+- **Surface:** cool instrument steel ground (`#ECEEF2`, dark `#090C10`), compact carbon rail (`#11151C`, dark `#06080C`), bordered four-cell metric matrix with `3px` semantic top bars, uppercase mono section headers, and tighter desktop row density (`38px`, expanding to `44px` on mobile).
+- **Flat rule:** zero gradients, zero glass, AA text contrast across both themes, shared `Schibsted Grotesk` and `Geist Mono`, and shape-plus-word marks.
+
 ## Tokens (core)
 - Type: Schibsted Grotesk (title 40/40 at 650 and -0.035em; section 17/22 at 700; body 14/21), Geist Mono 11-12 for labels.
 - Blue: fill #1234FF / text #1234FF (dark: fill #2F4BFF, text #8FA2FF).
@@ -68,6 +74,7 @@ Consult proves rule 2: it removes the status colours and still reads, because ev
 - **Color:** standalone reports, leadership views, dashboards and client-facing pages.
 - **Lite:** settings screens, developer tools and internal consoles.
 - **Consult:** anything for work or clients, such as decks turned into apps, client dashboards and work reporting views. No firm or client branding lives in the system itself.
+- **Ops:** live telemetry, incident rooms, build monitors and high-density operations consoles.
 
 ## How to use it in an app
 1. Fonts: npm apps `npm i @fontsource-variable/schibsted-grotesk @fontsource-variable/geist-mono`; plain HTML apps
