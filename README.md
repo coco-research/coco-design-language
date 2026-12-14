@@ -6,7 +6,7 @@ Signal: a calm interface where only what is wrong speaks.
 
 Signal is a CSS design system for application screens.
 `layout.css` is the structure. `signal.css` is the tokens, type, and components, and on its own it is the Lite edition.
-`color.css` and `consult.css` are optional layers for the Color and Consult editions.
+`color.css`, `consult.css`, `native.css`, and `stage.css` are optional layers for the Color, Consult, Native, and Stage editions.
 
 ## The philosophy
 
@@ -16,13 +16,15 @@ Signal is a CSS design system for application screens.
 4. Dense, with room to read. Rows sit near 44px. Titles stay at 40px or under. Entrances last 240ms. Nothing bounces.
 5. Both themes are designed. Light is warm paper in Lite and white in Color and Consult. Dark is near-black with lifted ink. Blue keeps a separate fill and a separate text colour so the pairs stay AA.
 
-## Three editions
+## Editions
 
 | Edition | When to use |
 | --- | --- |
-| Lite | Daily work tools, dense lists, and power users |
-| Color | Overviews, dashboards, and anything people present |
-| Consult | Polished business material: white paper, a navy rail, and one blue ramp |
+| 1. Lite | Daily work tools, dense lists, and power users |
+| 2. Color | Overviews, dashboards, and anything people present |
+| 3. Consult | Polished business material: white paper, a navy rail, and one blue ramp |
+| 4. Native | Desktop and Apple-native apps, menu-bar panels, and companion utilities |
+| 5. Stage | Launch pages, README demos, product showcases, and dark-first public surfaces |
 
 ## See the editions
 
@@ -49,6 +51,20 @@ The same screen in each edition: the read-only leadership view of a demo app, wi
   <img src="docs/editions/consult-light.png" width="100%" alt="Consult edition: a navy rail and four key-number tiles ranked navy to cyan; states show only as shape and word, such as a diamond for needs a link and a triangle for stale.">
 </picture>
 
+### Native
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/editions/native-dark.png">
+  <img src="docs/editions/native-light.png" width="100%" alt="Native edition: a soft light rail, grouped system canvas, crisp white hairline cards with concentric corners, and top meaning bars on key numbers.">
+</picture>
+
+### Stage
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/editions/stage-dark.png">
+  <img src="docs/editions/stage-light.png" width="100%" alt="Stage edition: an obsidian dark rail with an electric active stripe, heavy architectural rules, and framed high-contrast showcase metric blocks with flat surfaces.">
+</picture>
+
 ## Quick start
 
 Link the files in `signal/` in this order.
@@ -61,7 +77,7 @@ Link the files in `signal/` in this order.
 <link rel="stylesheet" href="signal/consult.css">
 ```
 
-Stop after `signal.css` for Lite. Add `color.css` for Color. Add `consult.css` for Consult, and only after `color.css`. `fonts.css` loads `signal/fonts/` with a URL relative to itself, so keep that file next to the `fonts/` folder.
+Stop after `signal.css` for Lite. Add `color.css` for Color. Add `consult.css` for Consult, and only after `color.css`. Add `native.css` or `stage.css` directly after `signal.css` for Native or Stage. `fonts.css` loads `signal/fonts/` with a URL relative to itself, so keep that file next to the `fonts/` folder.
 
 Light and dark follow one attribute. Light tokens are on `:root`. In `signal.css` that block sets `color-scheme: light`. Dark tokens are in `[data-theme="dark"]`, which is in `signal.css`, `color.css`, and `consult.css`. In `signal.css` that block sets `color-scheme: dark`. Put `data-theme="dark"` on the `html` element for the dark palette. Omit the attribute for light. No other value is styled, and no media query changes the theme.
 

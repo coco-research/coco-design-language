@@ -1,0 +1,144 @@
+/* =============================================================================
+   SIGNAL · 5. Stage edition. Load after layout.css and signal.css.
+   Public showcase and dark-first presentation layer on flat Signal tokens:
+   obsidian ink rail, bold architectural rules, framed metric blocks, and one
+   unmistakable primary action. Flat surfaces only; zero gradients and zero glass.
+   ============================================================================= */
+
+:root {
+  --paper: #fafaf8;
+  --surface: #f0f0ec;
+  --raised: #ffffff;
+  --line: #d4d4ce;
+  --rule: #07090f;
+  --ink: #07090f;
+  --ink-2: #2f333d;
+  --ink-3: #565b68;
+  --blue: #1234ff;
+  --blue-text: #1234ff;
+  --blue-ink: #ffffff;
+  --blue-soft: rgba(18, 52, 255, 0.09);
+  --green: #0a7441;
+  --green-fill: #047857;
+  --amber: #964f00;
+  --amber-fill: #f5b301;
+  --amber-ink: #1f1600;
+  --red: #c22214;
+  --red-fill: #c8281e;
+  --gap-wash: #fff4dc;
+  --stale-wash: #ffefeb;
+  --rail-bg: #07090f;
+  --rail-ink: #f5f6fa;
+  --rail-ink-2: #b9c0cf;
+  --rail-ink-3: #8d96a8;
+  --rail-line: #1d2230;
+  --rail-hover: #141824;
+  --rail-accent: #6c8bff;
+  --r-ctl: 4px;
+  --r-tile: 8px;
+  --r-panel: 8px;
+  --r-pill: 4px;
+  --float-shadow: 6px 6px 0 var(--rule);
+}
+
+[data-theme="dark"] {
+  --paper: #05070c;
+  --surface: #0e121c;
+  --raised: #121726;
+  --line: #232a3b;
+  --rule: #eef1f8;
+  --ink: #f4f6fb;
+  --ink-2: #c2c9d9;
+  --ink-3: #909ab0;
+  --blue: #2f4bff;
+  --blue-text: #94a7ff;
+  --blue-ink: #ffffff;
+  --blue-soft: rgba(148, 167, 255, 0.14);
+  --green: #42e092;
+  --green-fill: #067a58;
+  --amber: #ffb84d;
+  --amber-fill: #f5b301;
+  --amber-ink: #1a1200;
+  --red: #ff705c;
+  --red-fill: #c8321e;
+  --gap-wash: rgba(255, 184, 77, 0.1);
+  --stale-wash: rgba(255, 112, 92, 0.1);
+  --rail-bg: #03050a;
+  --rail-ink: #f4f6fb;
+  --rail-ink-2: #c2c9d9;
+  --rail-ink-3: #909ab0;
+  --rail-line: #181e2c;
+  --rail-hover: #101522;
+  --rail-accent: #6c8bff;
+  --float-shadow: 6px 6px 0 var(--blue);
+}
+
+/* rail: deep obsidian stage bar with electric active stripe */
+.rail { border-right: 1px solid var(--rail-line); }
+.brand { letter-spacing: -0.03em; }
+.brand::before { border-radius: 3px; }
+a.nav-item[aria-current="page"] {
+  background: var(--rail-hover);
+  color: var(--rail-ink);
+  box-shadow: inset 3px 0 0 var(--rail-accent);
+}
+a.nav-item[aria-current="page"]:focus-visible {
+  outline: 2px solid var(--rail-ink);
+  outline-offset: -2px;
+  box-shadow: inset 3px 0 0 var(--rail-accent);
+}
+a.nav-item[aria-current="page"] .badge { background: var(--blue); color: var(--blue-ink); }
+.badge { background: var(--rail-line); color: var(--rail-ink); border-radius: var(--r-pill); }
+
+/* stage head: bold display framing */
+.page-head { border-bottom: 3px solid var(--rule); padding-bottom: 14px; margin-bottom: 24px; }
+.page-head h1 { letter-spacing: -0.04em; font-weight: 700; }
+.lede { font-size: 17px; line-height: 26px; font-weight: 500; }
+.section-head { border-bottom: 2px solid var(--rule); padding-bottom: 8px; }
+
+/* controls: one bold primary action, crisp architectural outlines */
+.btn, .icon-btn { border-width: 1.5px; border-radius: var(--r-ctl); }
+.btn-accent, .room-top .btn { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+.btn-accent:hover, .room-top .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.status { border: 1.5px solid var(--rule); border-radius: var(--r-pill); padding: 0 7px; }
+
+/* key numbers: high-contrast framed stage cards, lead card inverted */
+.kns { border-top: 0; gap: 12px; margin-top: 20px; }
+.kn {
+  background: var(--raised);
+  border: 2px solid var(--rule);
+  border-radius: var(--r-tile);
+  padding: 16px 18px;
+  min-height: 138px;
+}
+.kn + .kn { border-left: 2px solid var(--rule); padding-left: 18px; }
+.kns .kn:first-child {
+  background: var(--rail-bg);
+  border-color: var(--blue);
+  color: var(--rail-ink);
+}
+.kns .kn:first-child :is(.kn-num, .kn-label, .kn-denom, .mark) { color: inherit; }
+.kns .kn:first-child .kn-denom { color: var(--rail-ink-2); }
+.kns .kn:first-child .mark-flight { color: #94a7ff; }
+.kn-green .kn-num { color: var(--green); }
+.kn-amber .kn-num { color: var(--amber); }
+.kn-red .kn-num { color: var(--red); }
+
+/* epics: framed showcase blocks */
+.epic {
+  background: var(--raised);
+  border: 1.5px solid var(--line);
+  border-top: 2px solid var(--rule);
+  border-radius: var(--r-panel);
+  padding: 18px 22px 14px;
+  margin-top: 18px;
+}
+.bar { height: 10px; outline: 1.5px solid var(--rule); border-radius: var(--r-pill); }
+.seg-done { background: var(--ink); }
+.seg-flight { background: var(--blue); }
+
+@media (max-width: 799px) {
+  .kns { gap: 10px; }
+  .kn:nth-child(3) { border-left: 2px solid var(--rule); padding-left: 18px; }
+  .kn:nth-child(n + 3) { border-top: 2px solid var(--rule); }
+}
