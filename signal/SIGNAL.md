@@ -39,7 +39,7 @@ Consult proves rule 2: it removes the status colours and still reads, because ev
 ### 9. Warm
 - **Use for:** personal workspaces, onboarding flows, and human-first team surfaces.
 - **File:** `warm.css`, loaded after `layout.css` and `signal.css`.
-- **Surface:** linen-stone canvas (`#F7F3EC`, dark `#161310`), light clay-stone rail (`#EFE9DF`, dark `#1C1814`), rounded `12px`/`16px` ivory cards (`#FFFDF9`, dark `#26201B`), and warm-tinted exception tiles for gap and stale states.
+- **Surface:** warm linen ground (`#F6EFE4`, dark `#17130F`), clay-sand rail (`#E7DAC7`, dark `#201A14`) with pill controls, borderless `22px` soft pastel-tinted metric tiles (sky, sage, ochre, terracotta), and borderless rounded sand panels.
 - **Flat rule:** zero gradients, zero glass, AA text contrast across both themes, shared `Schibsted Grotesk` and `Geist Mono`, and shape-plus-word marks.
 
 ## Tokens (core)
