@@ -33,6 +33,7 @@
   --rail-ink-3: #8d96a8;
   --rail-line: #1d2230;
   --rail-hover: #141824;
+  --rail-accent: #6c8bff;
   --r-ctl: 4px;
   --r-tile: 8px;
   --r-panel: 8px;
@@ -68,6 +69,7 @@
   --rail-ink-3: #909ab0;
   --rail-line: #181e2c;
   --rail-hover: #101522;
+  --rail-accent: #6c8bff;
   --float-shadow: 6px 6px 0 var(--blue);
 }
 
@@ -78,7 +80,12 @@
 a.nav-item[aria-current="page"] {
   background: var(--rail-hover);
   color: var(--rail-ink);
-  box-shadow: inset 3px 0 0 var(--blue);
+  box-shadow: inset 3px 0 0 var(--rail-accent);
+}
+a.nav-item[aria-current="page"]:focus-visible {
+  outline: 2px solid var(--rail-ink);
+  outline-offset: -2px;
+  box-shadow: inset 3px 0 0 var(--rail-accent);
 }
 a.nav-item[aria-current="page"] .badge { background: var(--blue); color: var(--blue-ink); }
 .badge { background: var(--rail-line); color: var(--rail-ink); border-radius: var(--r-pill); }

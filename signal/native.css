@@ -94,8 +94,8 @@ a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); border-col
 .section-head h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
 .btn, .icon-btn { border-width: 1px; border-color: var(--line); background: var(--raised); color: var(--ink); border-radius: var(--r-pill); }
 .btn:hover, .icon-btn:hover { background: var(--surface); color: var(--ink); border-color: var(--ink-3); }
-.btn-accent, .who .btn, .room-top .btn { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
-.btn-accent:hover, .who .btn:hover, .room-top .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn-accent, .room-top .btn { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+.btn-accent:hover, .room-top .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .status { border: 0; border-radius: var(--r-pill); padding: 1px 10px; background: var(--surface); color: var(--ink-2); }
 
 /* unified grouped white metric sheet (Apple Health / Settings style) */
@@ -134,6 +134,7 @@ a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); border-col
 @media (max-width: 799px) {
   .app { display: block; }
   .rail { margin: 0; height: auto; top: 0; border-radius: 0; border: 0; }
+  .nav-item { min-height: 44px; }
   .topbar { border-bottom: 1px solid var(--rail-line); }
   .kn:nth-child(3) { border-left: 0; padding-left: 20px; }
   .kn:nth-child(n + 3) { border-top: 1px solid var(--line); }

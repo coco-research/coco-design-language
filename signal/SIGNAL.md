@@ -23,7 +23,7 @@ and `stage.css` (Stage).
 5. **Both themes are designed.** Light is warm paper (Lite) or white (Color); dark is near-black with lifted ink.
    Blue has a fill token and a text token, so every pairing stays AA.
 
-## Three editions, one system
+## Core editions, one system
 | | **Lite** | **Color** | **Consult** |
 |---|---|---|---|
 | Use for | Daily work tools, dense lists, power users, home tools | Overviews, dashboards, leadership, anything people present | Work and client-grade material: polished business-consulting feel |

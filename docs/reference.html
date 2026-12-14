@@ -42,11 +42,11 @@
 <a class="skip" href="#main-content">Skip to content</a>
 <div class="app">
   <header class="topbar" hidden>
-    <button type="button" class="icon-btn" aria-label="Menu">&#9776;</button>
+    <button type="button" class="icon-btn" id="menu-toggle" aria-label="Toggle navigation" aria-controls="primary-rail" aria-expanded="false">&#9776;</button>
     <span class="brand">Acme Workspace</span>
   </header>
 
-  <aside class="rail" aria-label="Primary navigation">
+  <aside class="rail" id="primary-rail" aria-label="Primary navigation">
     <div class="rail-head">
       <div>
         <div class="brand">Acme Workspace</div>
@@ -55,9 +55,9 @@
     </div>
 
     <nav class="nav" aria-label="Main">
-      <a class="nav-item" href="#today"><span>Today</span></a>
-      <a class="nav-item" href="#inbox"><span>Inbox</span><span class="badge">2</span></a>
-      <a class="nav-item" href="#leadership" aria-current="page"><span>Leadership</span></a>
+      <a class="nav-item" href="#epics-heading"><span>Epics</span></a>
+      <a class="nav-item" href="#pt-heading"><span>Plan &amp; truth</span><span class="badge">2</span></a>
+      <a class="nav-item" href="#main-content" aria-current="page"><span>Leadership</span></a>
     </nav>
 
     <div class="nav nav-off" aria-label="Planned views">
@@ -81,9 +81,9 @@
         </div>
         <div class="page-tools">
           <div class="who">
-            <span class="who-name">Iris Halden</span>
-            <span class="who-role">Principal PM</span>
-            <button type="button" class="btn">Switch</button>
+            <span class="who-name" id="who-name">Iris Halden</span>
+            <span class="who-role" id="who-role">Principal PM</span>
+            <button type="button" class="btn" id="switch-user">Switch</button>
           </div>
           <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" aria-pressed="false">&#9790;</button>
         </div>
@@ -91,7 +91,8 @@
 
       <div class="room-top">
         <p class="lede">3 of 4 epics are in progress, but only 2 of 7 planned stories are moving. 2 pull requests need a link, and the oldest open PR has waited 12 days.</p>
-        <button type="button" class="btn btn-accent">Copy summary</button>
+        <button type="button" class="btn btn-accent" id="copy-summary">Copy summary</button>
+        <span class="sr" id="action-status" role="status" aria-live="polite"></span>
       </div>
 
       <section class="kns" aria-label="Key numbers">
@@ -295,16 +296,103 @@
   </div>
 </div>
 <script>
-document.getElementById("theme-toggle").addEventListener("click", function () {
+(function () {
   var root = document.documentElement;
-  var dark = root.getAttribute("data-theme") !== "dark";
-  if (dark) {
-    root.setAttribute("data-theme", "dark");
-  } else {
-    root.removeAttribute("data-theme");
+  var themeBtn = document.getElementById("theme-toggle");
+  function syncThemePressed() {
+    themeBtn.setAttribute("aria-pressed", String(root.getAttribute("data-theme") === "dark"));
   }
-  this.setAttribute("aria-pressed", String(dark));
-});
+  syncThemePressed();
+  themeBtn.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") !== "dark";
+    if (dark) {
+      root.setAttribute("data-theme", "dark");
+    } else {
+      root.removeAttribute("data-theme");
+    }
+    syncThemePressed();
+  });
+
+  var topbar = document.querySelector(".topbar");
+  var rail = document.getElementById("primary-rail");
+  var menuBtn = document.getElementById("menu-toggle");
+  var mq = window.matchMedia("(max-width: 799px)");
+  function syncPhoneNav() {
+    var phone = mq.matches;
+    if (topbar) topbar.hidden = !phone;
+    if (rail) {
+      rail.classList.toggle("rail-sheet", phone);
+      if (!phone) rail.classList.remove("is-open");
+    }
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", String(Boolean(rail && rail.classList.contains("is-open"))));
+  }
+  syncPhoneNav();
+  if (mq.addEventListener) mq.addEventListener("change", syncPhoneNav);
+  if (menuBtn && rail) {
+    menuBtn.addEventListener("click", function () {
+      var open = rail.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && rail.classList.contains("is-open")) {
+        rail.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.focus();
+      }
+    });
+    rail.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest("a.nav-item") && rail.classList.contains("is-open")) {
+        rail.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  var users = [
+    { name: "Iris Halden", role: "Principal PM" },
+    { name: "Theo Marsh", role: "Staff Engineer" }
+  ];
+  var userIdx = 0;
+  var switchBtn = document.getElementById("switch-user");
+  var statusEl = document.getElementById("action-status");
+  var whoNameEl = document.getElementById("who-name");
+  var whoRoleEl = document.getElementById("who-role");
+  if (switchBtn && whoNameEl && whoRoleEl) {
+    switchBtn.addEventListener("click", function () {
+      userIdx = (userIdx + 1) % users.length;
+      whoNameEl.textContent = users[userIdx].name;
+      whoRoleEl.textContent = users[userIdx].role;
+      if (statusEl) statusEl.textContent = "Switched to " + users[userIdx].name;
+    });
+  }
+
+  var copyBtn = document.getElementById("copy-summary");
+  if (copyBtn) {
+    var defaultCopyLabel = copyBtn.textContent;
+    var copyResetTimer = null;
+    var onCopied = function () {
+      copyBtn.textContent = "Copied summary";
+      if (statusEl) statusEl.textContent = "Summary copied";
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(function () {
+        copyBtn.textContent = defaultCopyLabel;
+      }, 4000);
+    };
+    var onCopyFailed = function () {
+      copyBtn.textContent = defaultCopyLabel;
+      if (statusEl) statusEl.textContent = "Copy unavailable — please copy manually";
+    };
+    copyBtn.addEventListener("click", function () {
+      var lede = document.querySelector(".lede");
+      var text = lede ? lede.textContent.trim() : "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onCopied, onCopyFailed);
+      } else {
+        onCopyFailed();
+      }
+    });
+  }
+})();
 </script>
 </body>
 </html>
