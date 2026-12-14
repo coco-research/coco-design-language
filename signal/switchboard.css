@@ -1,0 +1,136 @@
+/* =============================================================================
+   SIGNAL · 8. Switchboard edition. Load after layout.css and signal.css.
+   Routing tables, key stores, integrations, and structured control-board tools:
+   cool patch-panel ground, graphite rail, modular 6px white panels with crisp
+   structural headers, and pure Signal state tokens. Flat surfaces only.
+   ============================================================================= */
+
+:root {
+  --paper: #eef0f3;
+  --surface: #e3e7ed;
+  --raised: #ffffff;
+  --line: #c8d0da;
+  --rule: #151b22;
+  --ink: #151b22;
+  --ink-2: #34404d;
+  --ink-3: #515e6d;
+  --blue: #1234ff;
+  --blue-text: #1234ff;
+  --blue-ink: #ffffff;
+  --blue-soft: rgba(18, 52, 255, 0.09);
+  --green: #0a7341;
+  --green-fill: #047857;
+  --amber: #934e00;
+  --amber-fill: #f5b301;
+  --amber-ink: #1f1600;
+  --red: #c02214;
+  --red-fill: #c8281e;
+  --gap-wash: #fff5de;
+  --stale-wash: #ffefec;
+  --rail-bg: #171e26;
+  --rail-ink: #eef2f6;
+  --rail-ink-2: #bac4d0;
+  --rail-ink-3: #8b99a9;
+  --rail-line: #27313d;
+  --rail-hover: #212a35;
+  --r-ctl: 6px;
+  --r-tile: 6px;
+  --r-panel: 6px;
+  --r-pill: 4px;
+  --float-shadow: 0 10px 24px rgba(21, 27, 34, 0.16);
+}
+
+[data-theme="dark"] {
+  --paper: #0e1114;
+  --surface: #151a20;
+  --raised: #181e26;
+  --line: #2d3642;
+  --rule: #e6ecf2;
+  --ink: #e8eef5;
+  --ink-2: #b8c4d1;
+  --ink-3: #8c9aa9;
+  --blue: #2f4bff;
+  --blue-text: #94a7ff;
+  --blue-ink: #ffffff;
+  --blue-soft: rgba(148, 167, 255, 0.14);
+  --green: #40dc8e;
+  --green-fill: #067a58;
+  --amber: #ffb84d;
+  --amber-fill: #f5b301;
+  --red: #ff6e5a;
+  --red-fill: #c8321e;
+  --gap-wash: rgba(255, 184, 77, 0.1);
+  --stale-wash: rgba(255, 110, 90, 0.1);
+  --rail-bg: #090c0f;
+  --rail-ink: #e8eef5;
+  --rail-ink-2: #b8c4d1;
+  --rail-ink-3: #8c9aa9;
+  --rail-line: #1c232c;
+  --rail-hover: #141a21;
+  --float-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+}
+
+/* cool graphite rail with rounded technical pills */
+.rail { border-right: 1px solid var(--rail-line); }
+.brand::before { border-radius: 5px; }
+.nav { gap: 2px; }
+.nav-item { margin: 0 10px; padding: 0 10px; border-radius: var(--r-ctl); }
+.badge { background: var(--rail-line); color: var(--rail-ink); border-radius: var(--r-pill); }
+a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); color: var(--blue); }
+
+/* structured patch-panel headers and controls */
+.page-head { border-bottom: 1.5px solid var(--line); padding-bottom: 12px; }
+.section-head { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.btn, .icon-btn { border-width: 1px; border-color: var(--line); background: var(--raised); border-radius: var(--r-ctl); }
+.btn:hover, .icon-btn:hover { background: var(--surface); color: var(--ink); border-color: var(--ink-3); }
+.btn-accent, .who .btn, .room-top .btn { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+.btn-accent:hover, .who .btn:hover, .room-top .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.status { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-pill); color: var(--ink-2); }
+
+/* key numbers: recessed modular control-board tiles */
+.kns { border-top: 0; gap: 12px; margin-top: 16px; }
+.kn {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--rule);
+  border-radius: var(--r-tile);
+  padding: 14px 16px;
+  min-height: 132px;
+}
+.kn + .kn { border-left: 1px solid var(--line); padding-left: 16px; }
+.kn-blue { border-top-color: var(--blue); }
+.kn-green .kn-num { color: var(--green); }
+.kn-amber { border-top-color: var(--amber-fill); }
+.kn-amber .kn-num { color: var(--amber); }
+.kn-red { border-top-color: var(--red-fill); }
+.kn-red .kn-num { color: var(--red); }
+
+/* epics and rows: crisp framed patch-panel modules */
+.epic {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  padding: 16px 18px 12px;
+  margin-top: 14px;
+}
+.rows {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.row { padding: 11px 14px; }
+.pt-head { border-bottom: 0; padding: 10px 14px 4px; }
+.bar { height: 8px; outline: 1px solid var(--line); border-radius: var(--r-pill); }
+.seg-done { background: var(--green-fill); }
+.sw { border-radius: 2px; height: 8px; }
+.foot { border-top: 1px solid var(--line); }
+
+@media (max-width: 799px) {
+  .kns { gap: 10px; }
+  .kn:nth-child(3) { border-left: 1px solid var(--line); padding-left: 16px; }
+  .kn:nth-child(n + 3) { border-top: 2px solid var(--rule); }
+  .kn-amber:nth-child(n + 3) { border-top-color: var(--amber-fill); }
+  .kn-red:nth-child(n + 3) { border-top-color: var(--red-fill); }
+}

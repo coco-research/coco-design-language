@@ -36,6 +36,12 @@ Files: `layout.css` (structure), `signal.css` (core: tokens, type, components; t
 Everything else is identical across editions: type, spacing, rules, marks, dark theme and motion.
 Consult proves rule 2: it removes the status colours and still reads, because every state keeps its shape and word.
 
+### 8. Switchboard
+- **Use for:** routing tables, key stores, integrations, and structured control-board tools.
+- **File:** `switchboard.css`, loaded after `layout.css` and `signal.css`.
+- **Surface:** cool patch-panel ground (`#EEF0F3`, dark `#0E1114`), graphite rail (`#171E26`, dark `#090C0F`), modular `6px` framed panels (`#FFFFFF`, dark `#181E26`) with `2px` top rules on key-number blocks, and outlined mono badges.
+- **Flat rule:** zero gradients, zero glass, AA text contrast across both themes, shared `Schibsted Grotesk` and `Geist Mono`, and shape-plus-word marks.
+
 ## Tokens (core)
 - Type: Schibsted Grotesk (title 40/40 at 650 and -0.035em; section 17/22 at 700; body 14/21), Geist Mono 11-12 for labels.
 - Blue: fill #1234FF / text #1234FF (dark: fill #2F4BFF, text #8FA2FF).
@@ -68,6 +74,7 @@ Consult proves rule 2: it removes the status colours and still reads, because ev
 - **Color:** standalone reports, leadership views, dashboards and client-facing pages.
 - **Lite:** settings screens, developer tools and internal consoles.
 - **Consult:** anything for work or clients, such as decks turned into apps, client dashboards and work reporting views. No firm or client branding lives in the system itself.
+- **Switchboard:** routing tables, key stores, integrations and structured control-board tools.
 
 ## How to use it in an app
 1. Fonts: npm apps `npm i @fontsource-variable/schibsted-grotesk @fontsource-variable/geist-mono`; plain HTML apps
