@@ -33,6 +33,7 @@
   --rail-ink-3: #5d564d;
   --rail-line: #ddd6c9;
   --rail-hover: #e8e2d6;
+  --rail-accent: #1234ff;
   --r-ctl: 2px;
   --r-tile: 2px;
   --r-panel: 2px;
@@ -67,6 +68,7 @@
   --rail-ink-3: #9b9386;
   --rail-line: #2e2a24;
   --rail-hover: #25221d;
+  --rail-accent: #7a94ff;
   --float-shadow: 4px 4px 0 var(--blue);
 }
 
@@ -76,7 +78,12 @@
 a.nav-item[aria-current="page"] {
   background: var(--rail-hover);
   color: var(--rail-ink);
-  box-shadow: inset 3px 0 0 var(--blue);
+  box-shadow: inset 3px 0 0 var(--rail-accent);
+}
+a.nav-item[aria-current="page"]:focus-visible {
+  outline: 2px solid var(--rail-ink);
+  outline-offset: -2px;
+  box-shadow: inset 3px 0 0 var(--rail-accent);
 }
 .badge { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
 a.nav-item[aria-current="page"] .badge { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
@@ -92,8 +99,8 @@ a.nav-item[aria-current="page"] .badge { background: var(--blue); border-color: 
 
 /* understated print controls */
 .btn, .icon-btn { border-width: 1px; border-color: var(--ink-3); background: transparent; border-radius: var(--r-ctl); }
-.btn-accent, .room-top .btn { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.btn-accent:hover, .room-top .btn:hover { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+.btn-accent, .room-top .btn { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+.btn-accent:hover, .room-top .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .status { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
 
 /* key numbers: unboxed editorial print strip with hairline borders */
