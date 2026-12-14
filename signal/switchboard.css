@@ -102,8 +102,8 @@ a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); color: var
 .section-head { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .btn, .icon-btn { border-width: 1px; border-color: var(--line); background: var(--raised); border-radius: var(--r-ctl); }
 .btn:hover, .icon-btn:hover { background: var(--surface); color: var(--ink); border-color: var(--ink-3); }
-.btn-accent, .who .btn, .room-top .btn { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
-.btn-accent:hover, .who .btn:hover, .room-top .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn-accent, .room-top .btn { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+.btn-accent:hover, .room-top .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .status { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-pill); color: var(--ink-2); }
 
 /* 2x2 horizontal patch-panel metric modules with thick left meaning rail */
@@ -132,12 +132,12 @@ a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); color: var
 .kn-label { grid-column: 2; grid-row: 1; margin-top: 0; }
 .kn-denom { grid-column: 2; grid-row: 2; }
 .kn .mark-line { grid-column: 2; grid-row: 3; margin-top: 4px; }
-.kn-blue { border-left-color: var(--blue); }
-.kn-green { border-left-color: var(--green-fill); }
+.kn.kn-blue { border-left-color: var(--blue); }
+.kn.kn-green { border-left-color: var(--green-fill); }
 .kn-green .kn-num { color: var(--green); }
-.kn-amber { border-left-color: var(--amber-fill); }
+.kn.kn-amber { border-left-color: var(--amber-fill); }
 .kn-amber .kn-num { color: var(--amber); }
-.kn-red { border-left-color: var(--red-fill); }
+.kn.kn-red { border-left-color: var(--red-fill); }
 .kn-red .kn-num { color: var(--red); }
 
 /* modular framed epics & rows */
@@ -160,7 +160,7 @@ a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); color: var
 @media (max-width: 799px) {
   .kns { grid-template-columns: 1fr; gap: 10px; }
   .kn { grid-template-columns: minmax(88px, auto) minmax(0, 1fr); min-height: 82px; padding: 12px 14px; }
-  .kn:nth-child(3) { border-left: 5px solid var(--amber-fill); padding-left: 14px; }
+  .kn:nth-child(3) { border-left-width: 5px; border-left-style: solid; padding-left: 14px; }
   .kn:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .kn-num { font-size: 32px; line-height: 34px; }
 }
