@@ -36,6 +36,12 @@ Files: `layout.css` (structure), `signal.css` (core: tokens, type, components; t
 Everything else is identical across editions: type, spacing, rules, marks, dark theme and motion.
 Consult proves rule 2: it removes the status colours and still reads, because every state keeps its shape and word.
 
+### 9. Warm
+- **Use for:** personal workspaces, onboarding flows, and human-first team surfaces.
+- **File:** `warm.css`, loaded after `layout.css` and `signal.css`.
+- **Surface:** linen-stone canvas (`#F7F3EC`, dark `#161310`), light clay-stone rail (`#EFE9DF`, dark `#1C1814`), rounded `12px`/`16px` ivory cards (`#FFFDF9`, dark `#26201B`), and warm-tinted exception tiles for gap and stale states.
+- **Flat rule:** zero gradients, zero glass, AA text contrast across both themes, shared `Schibsted Grotesk` and `Geist Mono`, and shape-plus-word marks.
+
 ## Tokens (core)
 - Type: Schibsted Grotesk (title 40/40 at 650 and -0.035em; section 17/22 at 700; body 14/21), Geist Mono 11-12 for labels.
 - Blue: fill #1234FF / text #1234FF (dark: fill #2F4BFF, text #8FA2FF).
@@ -68,6 +74,7 @@ Consult proves rule 2: it removes the status colours and still reads, because ev
 - **Color:** standalone reports, leadership views, dashboards and client-facing pages.
 - **Lite:** settings screens, developer tools and internal consoles.
 - **Consult:** anything for work or clients, such as decks turned into apps, client dashboards and work reporting views. No firm or client branding lives in the system itself.
+- **Warm:** personal workspaces, onboarding flows and human-first team surfaces.
 
 ## How to use it in an app
 1. Fonts: npm apps `npm i @fontsource-variable/schibsted-grotesk @fontsource-variable/geist-mono`; plain HTML apps

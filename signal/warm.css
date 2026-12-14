@@ -1,0 +1,137 @@
+/* =============================================================================
+   SIGNAL · 9. Warm edition. Load after layout.css and signal.css.
+   Personal workspaces, onboarding flows, and human-first team surfaces:
+   soft linen-stone canvas, light clay-stone rail, generous rounded ivory cards,
+   and approachable flat controls with pure Signal meaning colours.
+   ============================================================================= */
+
+:root {
+  --paper: #f7f3ec;
+  --surface: #ede6da;
+  --raised: #fffdf9;
+  --line: #dbd2c2;
+  --rule: #231f1a;
+  --ink: #231f1a;
+  --ink-2: #474037;
+  --ink-3: #62594d;
+  --blue: #1234ff;
+  --blue-text: #1234ff;
+  --blue-ink: #ffffff;
+  --blue-soft: rgba(18, 52, 255, 0.09);
+  --green: #0a7441;
+  --green-fill: #047857;
+  --amber: #934e00;
+  --amber-fill: #f5b301;
+  --amber-ink: #1f1600;
+  --red: #bf2214;
+  --red-fill: #c8281e;
+  --gap-wash: #fdf1d5;
+  --stale-wash: #fcebe6;
+  --rail-bg: #efe9df;
+  --rail-ink: #231f1a;
+  --rail-ink-2: #474037;
+  --rail-ink-3: #62594d;
+  --rail-line: #dbd2c2;
+  --rail-hover: #e5dccf;
+  --r-ctl: 12px;
+  --r-tile: 16px;
+  --r-panel: 16px;
+  --r-pill: 999px;
+  --float-shadow: 0 10px 26px rgba(35, 31, 26, 0.14);
+}
+
+[data-theme="dark"] {
+  --paper: #161310;
+  --surface: #211c17;
+  --raised: #26201b;
+  --line: #3e352c;
+  --rule: #f5efe6;
+  --ink: #f5efe6;
+  --ink-2: #d0c6b8;
+  --ink-3: #b5a998;
+  --blue: #2f4bff;
+  --blue-text: #94a7ff;
+  --blue-ink: #ffffff;
+  --blue-soft: rgba(148, 167, 255, 0.14);
+  --green: #42df91;
+  --green-fill: #067a58;
+  --amber: #ffb84d;
+  --amber-fill: #f5b301;
+  --red: #ff715d;
+  --red-fill: #c8321e;
+  --gap-wash: rgba(255, 184, 77, 0.11);
+  --stale-wash: rgba(255, 113, 93, 0.11);
+  --rail-bg: #1c1814;
+  --rail-ink: #f5efe6;
+  --rail-ink-2: #d0c6b8;
+  --rail-ink-3: #a49888;
+  --rail-line: #322b23;
+  --rail-hover: #29231d;
+  --float-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* soft clay-stone rail with pill navigation */
+.rail { border-right: 1px solid var(--rail-line); }
+.brand::before { border-radius: 8px; }
+.nav { gap: 4px; }
+.nav-item { margin: 0 12px; padding: 0 14px; border-radius: var(--r-ctl); }
+.badge { background: var(--blue-soft); color: var(--blue-text); border-radius: var(--r-pill); }
+a.nav-item[aria-current="page"] .badge { background: var(--blue-ink); color: var(--blue); }
+.rail .icon-btn, .topbar .icon-btn { border-color: var(--line); background: var(--raised); color: var(--rail-ink); }
+
+/* warm organic dividers and controls */
+.page-head { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.section-head { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.btn, .icon-btn { border-width: 1px; border-color: var(--line); background: var(--raised); color: var(--ink); border-radius: var(--r-ctl); }
+.btn:hover, .icon-btn:hover { background: var(--surface); color: var(--ink); border-color: var(--ink-3); }
+.btn-accent, .who .btn, .room-top .btn { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+.btn-accent:hover, .who .btn:hover, .room-top .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.status { border: 0; border-radius: var(--r-pill); padding: 1px 10px; background: var(--surface); color: var(--ink-2); }
+
+/* key numbers: soft ivory cards with warm tinted exception washes */
+.kns { border-top: 0; gap: 12px; margin-top: 18px; }
+.kn {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-tile);
+  padding: 16px 18px;
+  min-height: 136px;
+}
+.kn + .kn { border-left: 1px solid var(--line); padding-left: 18px; }
+.kn-green .kn-num { color: var(--green); }
+.kn-amber { background: var(--gap-wash); border-color: var(--amber-fill); }
+.kn-amber .kn-num { color: var(--amber); }
+.kn-red { background: var(--stale-wash); border-color: var(--red-fill); }
+.kn-red .kn-num { color: var(--red); }
+
+/* epics and rows: soft rounded ivory containers */
+.epic {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  padding: 18px 22px 14px;
+  margin-top: 16px;
+}
+.rows {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.row { padding: 12px 16px; }
+.pt-head { border-bottom: 0; padding: 10px 16px 4px; }
+.bar { height: 10px; outline: 0; border-radius: var(--r-pill); gap: 3px; background: var(--surface); }
+.seg { border-right: 0; border-radius: var(--r-pill); }
+.seg-done { background: var(--green-fill); }
+.sw { border-radius: var(--r-pill); height: 10px; }
+.foot { border-top: 1px solid var(--line); }
+
+@media (max-width: 799px) {
+  .topbar { border-bottom: 1px solid var(--rail-line); }
+  .kns { gap: 10px; }
+  .kn:nth-child(3) { border-left: 1px solid var(--amber-fill); padding-left: 18px; }
+  .kn:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .kn-amber:nth-child(n + 3) { border-top-color: var(--amber-fill); }
+  .kn-red:nth-child(n + 3) { border-top-color: var(--red-fill); }
+}
