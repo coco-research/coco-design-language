@@ -6,7 +6,7 @@ Signal: a calm interface where only what is wrong speaks.
 
 Signal is a CSS design system for application screens.
 `layout.css` is the structure. `signal.css` is the tokens, type, and components, and on its own it is the Lite edition.
-`color.css` and `consult.css` are optional layers for the Color and Consult editions.
+`color.css`, `consult.css`, and `crisp.css` are optional layers for the Color, Consult, and Crisp editions.
 
 ## The philosophy
 
@@ -16,13 +16,14 @@ Signal is a CSS design system for application screens.
 4. Dense, with room to read. Rows sit near 44px. Titles stay at 40px or under. Entrances last 240ms. Nothing bounces.
 5. Both themes are designed. Light is warm paper in Lite and white in Color and Consult. Dark is near-black with lifted ink. Blue keeps a separate fill and a separate text colour so the pairs stay AA.
 
-## Three editions
+## Editions
 
 | Edition | When to use |
 | --- | --- |
 | Lite | Daily work tools, dense lists, and power users |
 | Color | Overviews, dashboards, and anything people present |
 | Consult | Polished business material: white paper, a navy rail, and one blue ramp |
+| Crisp | High-contrast accessibility environments, compliance reviews, and print-ready audits |
 
 ## See the editions
 
@@ -47,6 +48,13 @@ The same screen in each edition: the read-only leadership view of a demo app, wi
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/editions/consult-dark.png">
   <img src="docs/editions/consult-light.png" width="100%" alt="Consult edition: a navy rail and four key-number tiles ranked navy to cyan; states show only as shape and word, such as a diamond for needs a link and a triangle for stale.">
+</picture>
+
+### Crisp
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/editions/crisp-dark.png">
+  <img src="docs/editions/crisp-light.png" width="100%" alt="Crisp edition: pure white and black grounds, heavy 2px structural borders, sharp 0px corners, AAA-leaning ink contrast, and wide focus rings.">
 </picture>
 
 ## Quick start
