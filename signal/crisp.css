@@ -166,3 +166,46 @@ a.nav-item[aria-current="page"] .badge { background: var(--paper); color: var(--
   .kn:nth-child(2n + 1) { border-left: 0; }
   .kn:nth-child(n + 3) { border-top: 2px solid var(--rule); }
 }
+
+/* keep inverted surfaces readable when browsers strip backgrounds on print */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --paper: #ffffff;
+    --surface: #ffffff;
+    --raised: #ffffff;
+    --line: #4d4d4d;
+    --rule: #000000;
+    --ink: #000000;
+    --ink-2: #141414;
+    --ink-3: #333333;
+    --blue-ink: #000000;
+    --masthead-accent: #0026e6;
+    --masthead-ink-2: #141414;
+    --rail-bg: #ffffff;
+    --rail-ink: #000000;
+    --rail-ink-2: #141414;
+    --rail-ink-3: #333333;
+    --rail-line: #000000;
+  }
+  .page-head,
+  .page-head .status,
+  .page-head .badge,
+  .page-head .btn,
+  .page-head .icon-btn,
+  .btn-accent,
+  .room-top .btn,
+  a.nav-item[aria-current="page"],
+  a.nav-item[aria-current="page"] .badge {
+    background: transparent;
+    color: #000000;
+    border-color: #000000;
+  }
+  .page-head { border: 3px solid #000000; }
+  a.nav-item[aria-current="page"] { border: 2px solid #000000; }
+  .seg-done {
+    background: #000000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
