@@ -40,7 +40,7 @@
   --r-tile: 0px;
   --r-panel: 0px;
   --r-pill: 0px;
-  --focus: 0 0 0 2px var(--bg), 0 0 0 5px var(--blue);
+  --focus: 0 0 0 2px var(--paper), 0 0 0 5px var(--blue);
   --float-shadow: 6px 6px 0 var(--rule);
 }
 
@@ -179,7 +179,18 @@ a.nav-item[aria-current="page"] .badge { background: var(--paper); color: var(--
     --ink: #000000;
     --ink-2: #141414;
     --ink-3: #333333;
+    --blue: #0026e6;
+    --blue-text: #0026e6;
     --blue-ink: #000000;
+    --blue-soft: #e6ebff;
+    --green: #006130;
+    --green-fill: #006130;
+    --amber: #753b00;
+    --amber-fill: #c77b00;
+    --red: #a30000;
+    --red-fill: #a30000;
+    --gap-wash: #fff6db;
+    --stale-wash: #ffe8e6;
     --masthead-accent: #0026e6;
     --masthead-ink-2: #141414;
     --rail-bg: #ffffff;
@@ -187,6 +198,8 @@ a.nav-item[aria-current="page"] .badge { background: var(--paper); color: var(--
     --rail-ink-2: #141414;
     --rail-ink-3: #333333;
     --rail-line: #000000;
+    --rail-hover: #ebebeb;
+    --rail-accent: #0026e6;
   }
   .page-head,
   .page-head .status,
